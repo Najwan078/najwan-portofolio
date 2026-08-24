@@ -32,7 +32,7 @@ export default function ProjectCard({ project, delay = 0 }: { project: Project; 
       style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="card-solid rounded-2xl overflow-hidden hover:border-gold-400/30 transition-colors group cursor-default"
+      className="group relative card-solid rounded-2xl overflow-hidden transition-all duration-300 hover:border-gold-400/35 cursor-default"
     >
       {project.image && (
         <div className="relative w-full h-48 overflow-hidden border-b border-white/10 bg-ink-800">
@@ -49,6 +49,8 @@ export default function ProjectCard({ project, delay = 0 }: { project: Project; 
             }`}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink-900/80 via-transparent to-transparent" />
+          {/* top gold line on hover */}
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-400/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         </div>
       )}
 
@@ -77,7 +79,7 @@ export default function ProjectCard({ project, delay = 0 }: { project: Project; 
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="eyebrow rounded-md border border-white/10 px-2 py-1 text-mist-300"
+              className="eyebrow rounded-md border border-white/10 px-2 py-1 text-mist-300 hover:border-gold-400/30 hover:text-gold-400/80 transition-colors cursor-default"
             >
               {tech}
             </span>

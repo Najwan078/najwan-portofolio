@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { motion } from "framer-motion";
 import { Code2, Eye, Clock, TrendingUp } from "lucide-react";
@@ -77,10 +77,16 @@ export default function About() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: false, margin: "-60px" }}
                     transition={{ duration: 0.4, delay: 0.1 + i * 0.08 }}
-                    className="card-solid rounded-xl p-4 hover:border-l-gold-400 transition-colors"
+                    whileHover={{ y: -3 }}
+                    className="group relative card-solid rounded-2xl p-5 transition-all duration-300 hover:border-gold-400/40 overflow-hidden"
                   >
-                    <Icon size={18} className="text-gold-400 mb-2.5" />
-                    <p className="text-sm font-semibold text-mist-100 mb-1">{pr.label}</p>
+                    {/* top gold accent line on hover */}
+                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-400/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    {/* icon box */}
+                    <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gold-400/10 border border-gold-400/20 group-hover:bg-gold-400/15 transition-colors">
+                      <Icon size={18} className="text-gold-400" />
+                    </div>
+                    <p className="text-sm font-semibold text-mist-100 mb-1.5">{pr.label}</p>
                     <p className="text-xs text-mist-400 leading-relaxed">{pr.detail}</p>
                   </motion.div>
                 );
