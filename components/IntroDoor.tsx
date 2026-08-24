@@ -12,13 +12,13 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [phase, setPhase] = useState<Phase>("gate");
 
-  /* ── Lock scroll ── */
+  // lock scroll
   useEffect(() => {
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = ""; };
   }, []);
 
-  /* ── Reduced-motion: skip immediately ── */
+  // skip immediately if user prefers reduced motion
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
@@ -27,7 +27,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
     }
   }, [onComplete]);
 
-  /* ── Click gate → play immediately with sound ── */
+  // click gate: play video with sound
   const handleEnter = () => {
     const vid = videoRef.current;
     if (!vid || phase !== "gate") return;
@@ -40,7 +40,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
     setPhase("playing");
   };
 
-  /* ── Video ended → fade ── */
+  // video ended: trigger fade out
   const triggerFade = () => {
     if (phase !== "playing") return;
     setPhase("fading");
@@ -51,7 +51,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
     }, 900);
   };
 
-  /* ── Skip immediately ── */
+  // skip: fade out immediately
   const handleSkip = (e: React.MouseEvent) => {
     e.stopPropagation();
     setPhase("fading");
@@ -74,7 +74,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
         pointerEvents: phase === "fading" ? "none" : "auto",
       }}
     >
-      {/* ── VIDEO (preload, paused until clicked) ── */}
+      {/* video: preloaded, paused until user clicks */}
       <video
         ref={videoRef}
         src="/intro.mp4"
@@ -89,14 +89,14 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
         }}
       />
 
-      {/* ── GATE SCREEN ── */}
+      {/* gate screen */}
       {phase === "gate" && (
         <div
           onClick={handleEnter}
           className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer select-none overflow-hidden"
           style={{ background: "#08080D" }}
         >
-          {/* ── Scrolling dot-grid (same as portfolio) ── */}
+          {/* scrolling dot-grid background */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -108,7 +108,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
             }}
           />
 
-          {/* ── Rotating beam 1 (long, gold, blur) ── */}
+          {/* rotating beam 1 */}
           <div
             className="absolute pointer-events-none"
             style={{
@@ -120,7 +120,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
               transformOrigin: "center center",
             }}
           />
-          {/* ── Rotating beam 2 (thinner, opposite direction) ── */}
+          {/* rotating beam 2 — thinner, opposite direction */}
           <div
             className="absolute pointer-events-none"
             style={{
@@ -132,7 +132,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
               transformOrigin: "center center",
             }}
           />
-          {/* ── Rotating beam 3 (60deg offset) ── */}
+          {/* rotating beam 3 — 60deg offset */}
           <div
             className="absolute pointer-events-none"
             style={{
@@ -146,7 +146,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
             }}
           />
 
-          {/* ── Sweeping streak lines ── */}
+          {/* sweeping streak lines */}
           {[0, 1, 2].map((i) => (
             <div
               key={i}
@@ -164,7 +164,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
             />
           ))}
 
-          {/* ── Large center glow ── */}
+          {/* large center glow */}
           <div
             className="absolute pointer-events-none"
             style={{
@@ -177,7 +177,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
             }}
           />
 
-          {/* ── Small sharp glow behind NP ── */}
+          {/* small sharp glow behind NP logo */}
           <div
             className="absolute pointer-events-none"
             style={{
@@ -192,7 +192,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
             }}
           />
 
-          {/* ── Floating NP logo ── */}
+          {/* floating NP logo */}
           <div
             className="relative z-10 font-display font-bold tracking-widest select-none"
             style={{
@@ -209,7 +209,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
             NP
           </div>
 
-          {/* ── Thin decorative lines ── */}
+          {/* decorative divider lines */}
           <div
             className="relative z-10 flex items-center gap-3 mb-6"
             style={{ animation: "gate-fade-in 1s ease-out 0.3s both" }}
@@ -221,7 +221,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
             <div style={{ width: "48px", height: "1px", background: "linear-gradient(to left, transparent, rgba(212,175,122,0.5))" }} />
           </div>
 
-          {/* ── Play button ── */}
+          {/* play button */}
           <div
             className="relative z-10 flex flex-col items-center gap-4"
             style={{ animation: "gate-fade-in 1s ease-out 0.6s both" }}
@@ -256,7 +256,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
         </div>
       )}
 
-      {/* ── Bottom gradient (while video plays) ── */}
+      {/* bottom gradient overlay while video plays */}
       {phase === "playing" && (
         <>
           <div

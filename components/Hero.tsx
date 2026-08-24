@@ -83,20 +83,20 @@ const cvOptions = [
     icon: FileText,
   },
   {
-    label: "ATS — Indonesia",
+    label: "ATS: Indonesia",
     sublabel: "Bahasa Indonesia",
     href: "/cv/CV%20ATS%20Muhammad%20Najwan%20Pratomo%20%28Indonesia%29.pdf",
     icon: Globe,
   },
   {
-    label: "ATS — English",
+    label: "ATS: English",
     sublabel: "English version",
     href: "/cv/CV%20ATS%20Muhammad%20Najwan%20Pratomo%20%28English%29.pdf",
     icon: Globe,
   },
 ];
 
-/* ── CountUp: animate number from 0 to target when in viewport ── */
+// CountUp: animates a number from 0 to target when it enters the viewport
 function CountUp({ to, duration = 1.4 }: { to: number; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
@@ -173,7 +173,7 @@ export default function Hero() {
       </motion.div>
 
       <div className="relative z-10 mx-auto max-w-6xl w-full px-6 md:px-10 flex flex-col md:flex-row items-center justify-between min-h-screen gap-6 md:gap-8 pt-24 md:pt-0">
-        {/* ── Left text ── */}
+        {/* left column: text content */}
         <div className="w-full md:w-1/2 flex-shrink-0 order-2 md:order-1">
           <motion.p
             variants={fadeUp}
@@ -239,7 +239,7 @@ export default function Hero() {
                 {tr.cta.projects}
               </a>
             </MagneticButton>
-            {/* ── CV Dropdown ── */}
+            {/* CV dropdown */}
             <div ref={cvRef} className="relative">
               <button
                 onClick={() => setCvOpen((v) => !v)}
