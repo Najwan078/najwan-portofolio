@@ -14,7 +14,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
     return () => { document.body.style.overflow = ""; };
   }, []);
 
-  /* ── Reduced-motion: skip langsung ── */
+  /* ── Reduced-motion: skip immediately ── */
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
@@ -23,20 +23,20 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
     }
   }, [onComplete]);
 
-  /* ── Klik gate → langsung play dengan suara ── */
+  /* ── Click gate → play immediately with sound ── */
   const handleEnter = () => {
     const vid = videoRef.current;
     if (!vid || phase !== "gate") return;
     vid.muted = false;
     vid.play().catch(() => {
-      // Fallback: jika browser tetap blokir, play tetap tapi muted
+      // Fallback: if browser still blocks, play muted instead
       vid.muted = true;
       vid.play();
     });
     setPhase("playing");
   };
 
-  /* ── Video selesai → fade ── */
+  /* ── Video ended → fade ── */
   const triggerFade = () => {
     if (phase !== "playing") return;
     setPhase("fading");
@@ -47,7 +47,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
     }, 900);
   };
 
-  /* ── Skip langsung ── */
+  /* ── Skip immediately ── */
   const handleSkip = (e: React.MouseEvent) => {
     e.stopPropagation();
     setPhase("fading");
@@ -70,7 +70,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
         pointerEvents: phase === "fading" ? "none" : "auto",
       }}
     >
-      {/* ── VIDEO (preload, paused sampai diklik) ── */}
+      {/* ── VIDEO (preload, paused until clicked) ── */}
       <video
         ref={videoRef}
         src="/intro.mp4"
@@ -92,7 +92,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
           className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer select-none overflow-hidden"
           style={{ background: "#08080D" }}
         >
-          {/* ── Scrolling dot-grid (sama seperti portfolio) ── */}
+          {/* ── Scrolling dot-grid (same as portfolio) ── */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -104,7 +104,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
             }}
           />
 
-          {/* ── Rotating beam 1 (panjang, gold, blur) ── */}
+          {/* ── Rotating beam 1 (long, gold, blur) ── */}
           <div
             className="absolute pointer-events-none"
             style={{
@@ -116,7 +116,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
               transformOrigin: "center center",
             }}
           />
-          {/* ── Rotating beam 2 (lebih tipis, kebalikan arah) ── */}
+          {/* ── Rotating beam 2 (thinner, opposite direction) ── */}
           <div
             className="absolute pointer-events-none"
             style={{
@@ -128,7 +128,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
               transformOrigin: "center center",
             }}
           />
-          {/* ── Rotating beam 3 (offset 60deg) ── */}
+          {/* ── Rotating beam 3 (60deg offset) ── */}
           <div
             className="absolute pointer-events-none"
             style={{
@@ -160,7 +160,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
             />
           ))}
 
-          {/* ── Glow besar di tengah ── */}
+          {/* ── Large center glow ── */}
           <div
             className="absolute pointer-events-none"
             style={{
@@ -173,7 +173,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
             }}
           />
 
-          {/* ── Glow kecil tajam di balik NP ── */}
+          {/* ── Small sharp glow behind NP ── */}
           <div
             className="absolute pointer-events-none"
             style={{
@@ -188,7 +188,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
             }}
           />
 
-          {/* ── Logo NP floating ── */}
+          {/* ── Floating NP logo ── */}
           <div
             className="relative z-10 font-display font-bold tracking-widest select-none"
             style={{
@@ -205,7 +205,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
             NP
           </div>
 
-          {/* ── Garis dekoratif tipis ── */}
+          {/* ── Thin decorative lines ── */}
           <div
             className="relative z-10 flex items-center gap-3 mb-6"
             style={{ animation: "gate-fade-in 1s ease-out 0.3s both" }}
@@ -246,26 +246,26 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
               letterSpacing: "0.25em",
               color: "rgba(212,175,122,0.55)",
             }}>
-              KLIK UNTUK MASUK
+              CLICK TO ENTER
             </p>
           </div>
         </div>
       )}
 
-      {/* ── Gradient bawah (saat video play) ── */}
+      {/* ── Bottom gradient (while video plays) ── */}
       {phase === "playing" && (
         <>
           <div
             className="absolute inset-x-0 bottom-0 h-32 pointer-events-none z-10"
             style={{ background: "linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%)" }}
           />
-          {/* Tombol Lewati */}
+          {/* Skip button */}
           <button
             onClick={handleSkip}
             className="absolute bottom-6 right-6 z-20 group flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-4 py-2.5 text-sm font-medium text-white/70 backdrop-blur-sm transition-all duration-200 hover:border-white/50 hover:text-white hover:bg-black/60 active:scale-95"
             style={{ fontFamily: "monospace", letterSpacing: "0.05em" }}
           >
-            <span>lewati</span>
+            <span>skip</span>
             <svg className="transition-transform duration-200 group-hover:translate-x-1" width="14" height="14" viewBox="0 0 14 14" fill="none">
               <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -273,14 +273,14 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
         </>
       )}
 
-      {/* Tombol skip juga di gate screen */}
+      {/* Skip button also on gate screen */}
       {phase === "gate" && (
         <button
           onClick={handleSkip}
           className="absolute bottom-6 right-6 z-20 group flex items-center gap-2 rounded-full border border-white/10 bg-transparent px-4 py-2.5 text-sm font-medium text-white/30 backdrop-blur-sm transition-all duration-200 hover:border-white/30 hover:text-white/60 active:scale-95"
           style={{ fontFamily: "monospace", letterSpacing: "0.05em" }}
         >
-          <span>lewati</span>
+          <span>skip</span>
           <svg className="transition-transform duration-200 group-hover:translate-x-1" width="14" height="14" viewBox="0 0 14 14" fill="none">
             <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

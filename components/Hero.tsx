@@ -8,7 +8,7 @@ import { contact } from "@/lib/data";
 import MagneticButton from "./MagneticButton";
 import AnimatedBackground from "./AnimatedBackground";
 
-const roles = ["WEB DEVELOPER", "MAHASISWA TEKNIK INFORMATIKA", "FREELANCER"];
+const roles = ["WEB DEVELOPER", "INFORMATICS ENGINEERING STUDENT", "FREELANCER"];
 
 function TypewriterRole() {
   const [wordIndex, setWordIndex] = useState(0);
@@ -89,7 +89,7 @@ const cvOptions = [
   },
 ];
 
-/* ── CountUp: animasikan angka dari 0 ke target saat masuk viewport ── */
+/* ── CountUp: animate number from 0 to target when in viewport ── */
 function CountUp({ to, duration = 1.4 }: { to: number; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
@@ -119,7 +119,7 @@ export default function Hero() {
   const cvRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
 
-  // Parallax: foto bergerak 30% lebih lambat dari scroll
+  // Parallax: photo moves 30% slower than scroll
   const { scrollY } = useScroll();
   const rawParallax = useTransform(scrollY, [0, 600], [0, -80]);
   const photoParallax = useSpring(rawParallax, { stiffness: 60, damping: 20 });
@@ -164,7 +164,7 @@ export default function Hero() {
       </motion.div>
 
       <div className="relative z-10 mx-auto max-w-6xl w-full px-6 md:px-10 flex flex-col md:flex-row items-center justify-between min-h-screen gap-6 md:gap-8 pt-24 md:pt-0">
-        {/* ── Teks kiri ── */}
+        {/* ── Left text ── */}
         <div className="w-full md:w-1/2 flex-shrink-0 order-2 md:order-1">
           <motion.p
             variants={fadeUp}
@@ -204,8 +204,8 @@ export default function Hero() {
             custom={3}
             className="mt-5 max-w-lg text-mist-400 text-sm sm:text-lg leading-relaxed"
           >
-            Saya merancang dan membangun website dari landing page sederhana
-            sampai sistem berbasis database dengan fondasi teknik yang rapi
+            I design and build websites, from simple landing pages
+            to database-driven systems with a solid technical foundation
           </motion.p>
 
           <motion.div
@@ -220,7 +220,7 @@ export default function Hero() {
                 href="#contact"
                 className="inline-flex items-center rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-ink-950 hover:bg-gold-400 transition-colors shadow-glow"
               >
-                Hubungi Saya
+                Contact Me
               </a>
             </MagneticButton>
             <MagneticButton>
@@ -228,7 +228,7 @@ export default function Hero() {
                 href="#projects"
                 className="inline-flex items-center rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-mist-100 hover:border-gold-400/60 hover:text-gold-400 transition-colors"
               >
-                Lihat Projects
+                View Projects
               </a>
             </MagneticButton>
             {/* ── CV Dropdown ── */}
@@ -238,7 +238,7 @@ export default function Hero() {
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-mist-100 hover:border-gold-400/60 hover:text-gold-400 transition-colors cursor-pointer"
               >
                 <FileText size={15} />
-                Lihat CV
+                View CV
                 <ChevronDown
                   size={13}
                   className={`transition-transform duration-200 ${
@@ -289,15 +289,15 @@ export default function Hero() {
           >
             <div>
               <p className="font-display font-bold text-xl sm:text-2xl text-mist-100"><CountUp to={4} /></p>
-              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">Project Selesai</p>
+              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">Completed Projects</p>
             </div>
             <div>
               <p className="font-display font-bold text-xl sm:text-2xl text-mist-100"><CountUp to={1} duration={0.8} /></p>
-              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">Tahun Freelance</p>
+              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">Years Freelancing</p>
             </div>
             <div>
               <p className="font-display font-bold text-xl sm:text-2xl text-mist-100"><CountUp to={4} /></p>
-              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">Semester Kuliah</p>
+              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">Semesters of Study</p>
             </div>
           </motion.div>
         </div>
@@ -309,7 +309,7 @@ export default function Hero() {
           transition={{ duration: 1.0, delay: 0.2, ease: "easeOut" }}
           className="flex flex-col items-center justify-center flex-shrink-0 relative order-1 md:order-2 w-full md:w-[48%]"
         >
-          {/* Glow emas samar di belakang foto */}
+          {/* Faint gold glow behind photo */}
           <div
             className="absolute inset-0 rounded-full blur-[140px] pointer-events-none"
             style={{ background: "radial-gradient(ellipse, rgba(212,175,55,0.20) 0%, transparent 70%)" }}
