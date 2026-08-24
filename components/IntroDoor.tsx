@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { t } from "@/lib/translations";
+import { useLanguage } from "@/context/LanguageContext";
 
 type Phase = "gate" | "playing" | "fading" | "done";
 
 export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
+  const { lang } = useLanguage();
+  const tr = t[lang].introDoor;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [phase, setPhase] = useState<Phase>("gate");
 
@@ -246,7 +250,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
               letterSpacing: "0.25em",
               color: "rgba(212,175,122,0.55)",
             }}>
-              CLICK TO ENTER
+              {tr.clickToEnter}
             </p>
           </div>
         </div>
@@ -265,7 +269,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
             className="absolute bottom-6 right-6 z-20 group flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-4 py-2.5 text-sm font-medium text-white/70 backdrop-blur-sm transition-all duration-200 hover:border-white/50 hover:text-white hover:bg-black/60 active:scale-95"
             style={{ fontFamily: "monospace", letterSpacing: "0.05em" }}
           >
-            <span>skip</span>
+            <span>{tr.skip}</span>
             <svg className="transition-transform duration-200 group-hover:translate-x-1" width="14" height="14" viewBox="0 0 14 14" fill="none">
               <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -280,7 +284,7 @@ export default function IntroDoor({ onComplete }: { onComplete: () => void }) {
           className="absolute bottom-6 right-6 z-20 group flex items-center gap-2 rounded-full border border-white/10 bg-transparent px-4 py-2.5 text-sm font-medium text-white/30 backdrop-blur-sm transition-all duration-200 hover:border-white/30 hover:text-white/60 active:scale-95"
           style={{ fontFamily: "monospace", letterSpacing: "0.05em" }}
         >
-          <span>skip</span>
+          <span>{tr.skip}</span>
           <svg className="transition-transform duration-200 group-hover:translate-x-1" width="14" height="14" viewBox="0 0 14 14" fill="none">
             <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

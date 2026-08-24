@@ -1,4 +1,4 @@
-﻿export type Lang = 'id' | 'en';
+export type Lang = 'id' | 'en';
 
 export type BioSegment = { text: string; h: boolean };
 
@@ -16,6 +16,10 @@ export const t = {
       desc: 'Saya merancang dan membangun website dari landing page sederhana sampai sistem berbasis database dengan fondasi teknik yang rapi',
       cta: { contact: 'Hubungi Saya', projects: 'Lihat Projects', cv: 'Lihat CV' },
       stats: { projects: 'Project Selesai', freelance: 'Tahun Freelance', semester: 'Semester Kuliah' },
+    },
+    introDoor: {
+      clickToEnter: 'KLIK UNTUK MASUK',
+      skip: 'lewati',
     },
     about: {
       heading1: 'Mahasiswa Teknik Informatika & Freelance Web Developer',
@@ -127,6 +131,10 @@ export const t = {
       desc: 'I design and build websites from simple landing pages to database-powered systems with a solid technical foundation',
       cta: { contact: 'Contact Me', projects: 'View Projects', cv: 'View CV' },
       stats: { projects: 'Projects Done', freelance: 'Year Freelancing', semester: 'Semester' },
+    },
+    introDoor: {
+      clickToEnter: 'CLICK TO ENTER',
+      skip: 'skip',
     },
     about: {
       heading1: 'Informatics Student & Freelance Web Developer',

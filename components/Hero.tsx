@@ -5,15 +5,22 @@ import Image from "next/image";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring, useInView } from "framer-motion";
 import { Linkedin, Instagram, Github, FileText, ChevronDown, Globe } from "lucide-react";
 import { contact } from "@/lib/data";
+import { t } from "@/lib/translations";
+import { useLanguage } from "@/context/LanguageContext";
 import MagneticButton from "./MagneticButton";
 import AnimatedBackground from "./AnimatedBackground";
 
-const roles = ["WEB DEVELOPER", "INFORMATICS ENGINEERING STUDENT", "FREELANCER"];
-
-function TypewriterRole() {
+function TypewriterRole({ roles }: { roles: string[] }) {
   const [wordIndex, setWordIndex] = useState(0);
   const [text, setText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
+
+  // Reset when language changes
+  useEffect(() => {
+    setText("");
+    setIsDeleting(false);
+    setWordIndex(0);
+  }, [roles]);
 
   useEffect(() => {
     const current = roles[wordIndex];
@@ -42,7 +49,7 @@ function TypewriterRole() {
     }, delay);
 
     return () => clearTimeout(timeout);
-  }, [text, isDeleting, wordIndex]);
+  }, [text, isDeleting, wordIndex, roles]);
 
   return (
     <span>
@@ -115,6 +122,8 @@ function CountUp({ to, duration = 1.4 }: { to: number; duration?: number }) {
 }
 
 export default function Hero() {
+  const { lang } = useLanguage();
+  const tr = t[lang].hero;
   const [cvOpen, setCvOpen] = useState(false);
   const cvRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
@@ -194,7 +203,7 @@ export default function Hero() {
             custom={2}
             className="mt-4 eyebrow text-mist-300 text-lg sm:text-xl tracking-wide"
           >
-            <TypewriterRole />
+            <TypewriterRole roles={tr.roles} />
           </motion.p>
 
           <motion.p
@@ -204,8 +213,7 @@ export default function Hero() {
             custom={3}
             className="mt-5 max-w-lg text-mist-400 text-sm sm:text-lg leading-relaxed"
           >
-            I design and build websites, from simple landing pages
-            to database-driven systems with a solid technical foundation
+            {tr.desc}
           </motion.p>
 
           <motion.div
@@ -220,7 +228,7 @@ export default function Hero() {
                 href="#contact"
                 className="inline-flex items-center rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-ink-950 hover:bg-gold-400 transition-colors shadow-glow"
               >
-                Contact Me
+                {tr.cta.contact}
               </a>
             </MagneticButton>
             <MagneticButton>
@@ -228,7 +236,7 @@ export default function Hero() {
                 href="#projects"
                 className="inline-flex items-center rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-mist-100 hover:border-gold-400/60 hover:text-gold-400 transition-colors"
               >
-                View Projects
+                {tr.cta.projects}
               </a>
             </MagneticButton>
             {/* ── CV Dropdown ── */}
@@ -238,7 +246,7 @@ export default function Hero() {
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-mist-100 hover:border-gold-400/60 hover:text-gold-400 transition-colors cursor-pointer"
               >
                 <FileText size={15} />
-                View CV
+                {tr.cta.cv}
                 <ChevronDown
                   size={13}
                   className={`transition-transform duration-200 ${
@@ -289,15 +297,15 @@ export default function Hero() {
           >
             <div>
               <p className="font-display font-bold text-xl sm:text-2xl text-mist-100"><CountUp to={4} /></p>
-              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">Completed Projects</p>
+              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">{tr.stats.projects}</p>
             </div>
             <div>
               <p className="font-display font-bold text-xl sm:text-2xl text-mist-100"><CountUp to={1} duration={0.8} /></p>
-              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">Years Freelancing</p>
+              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">{tr.stats.freelance}</p>
             </div>
             <div>
               <p className="font-display font-bold text-xl sm:text-2xl text-mist-100"><CountUp to={4} /></p>
-              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">Semesters of Study</p>
+              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">{tr.stats.semester}</p>
             </div>
           </motion.div>
         </div>
