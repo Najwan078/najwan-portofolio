@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Code2, Eye, Clock, TrendingUp } from "lucide-react";
 import WordReveal from "./WordReveal";
-import FloatingParticles from "./FloatingParticles";
+import ParticleBackground3D from "./ParticleBackground3D";
 import { useLanguage } from "@/context/LanguageContext";
 import { t } from "@/lib/translations";
 
@@ -15,9 +15,7 @@ export default function About() {
 
   return (
     <section id="about" className="relative py-28 px-6 md:px-10 overflow-hidden">
-      <FloatingParticles />
-      <div className="pointer-events-none absolute top-10 left-1/4 h-[320px] w-[320px] rounded-full bg-gold-500/10 blur-[110px]" />
-      <div className="pointer-events-none absolute bottom-0 right-10 h-[260px] w-[260px] rounded-full bg-gold-500/10 blur-[100px]" />
+      <ParticleBackground3D variant="about" />
 
       <div className="relative mx-auto max-w-6xl">
         <div className="grid md:grid-cols-2 gap-12 md:gap-16">

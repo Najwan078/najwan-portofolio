@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -8,6 +8,7 @@ import {
 } from "react-icons/si";
 import { useLanguage } from "@/context/LanguageContext";
 import { t } from "@/lib/translations";
+import ParticleBackground3D from "./ParticleBackground3D";
 
 function CanvaIcon({ size = 56 }: { size?: number }) {
   return (
@@ -57,7 +58,8 @@ export default function Skills() {
   }, []);
 
   return (
-    <section id="skills" className="relative py-24 px-6 md:px-10">
+    <section id="skills" className="relative py-24 px-6 md:px-10 overflow-hidden">
+      <ParticleBackground3D variant="skills" />
       <div className="mx-auto max-w-6xl">
         <motion.h2
           className="font-display font-bold text-3xl sm:text-4xl text-mist-100 mb-12"

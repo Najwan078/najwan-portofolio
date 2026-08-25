@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { services } from "@/lib/data";
 import ServiceCard from "./ServiceCard";
 import WordReveal from "./WordReveal";
-import FloatingParticles from "./FloatingParticles";
+import ParticleBackground3D from "./ParticleBackground3D";
 import { useLanguage } from "@/context/LanguageContext";
 import { t } from "@/lib/translations";
 
@@ -14,7 +14,7 @@ export default function Services() {
 
   return (
     <section id="services" className="relative py-24 px-6 md:px-10">
-      <FloatingParticles />
+      <ParticleBackground3D variant="services" />
       <div className="mx-auto max-w-6xl">
         <motion.h2
           className="font-display font-bold text-3xl sm:text-4xl text-mist-100 max-w-2xl"

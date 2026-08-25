@@ -2,24 +2,28 @@
 
 import { useEffect, useRef } from "react";
 
-interface Particle {
+/**
+ * Fluid Aurora Background — Hero Section
+ * ──────────────────────────────────────────────────────────────────
+ * Color System: Midnight Artisan
+ *   Base   : #080D18  Midnight Slate
+ *   Accent : #C8881E  Burnished Amber   ← dominant in Hero (80%)
+ *   Support: #2D4FA0  Cobalt Depth      ← minimal (3%)
+ *
+ * 5 fluid blobs: 3 amber + 1 cobalt + 1 amber-dark
+ * per proportion table: Hero = 80% amber, 17% cobalt, 3% base
+ */
+
+interface Blob {
   x: number;
   y: number;
+  r: number;
   vx: number;
   vy: number;
-  size: number;
-  alpha: number;
-  alphaDir: number;
-}
-
-interface Streak {
-  x: number;
-  y: number;
-  len: number;
-  alpha: number;
-  speed: number;
-  angle: number;
-  width: number;
+  phase: number;
+  phaseSpeed: number;
+  colorA: [number, number, number];
+  colorB: [number, number, number];
 }
 
 export default function AnimatedBackground() {
@@ -34,13 +38,23 @@ export default function AnimatedBackground() {
     let raf: number;
     let w = 0, h = 0;
 
-    /* ── Particles (titik debu emas mengambang) ── */
-    const particles: Particle[] = [];
-    const PARTICLE_COUNT = 80;
+    /**
+     * Hero palette — Amber dominant (3 amber : 1 cobalt : 1 amber-dark)
+     * Reflects 80% amber / 17% cobalt / 3% base proportion
+     *
+     * Amber family  : [200,136,30] #C8881E, [223,160,64] #DFA040, [160,104,14] #A0680E
+     * Cobalt family : [45,79,160]  #2D4FA0, [61,98,184]  #3D62B8
+     */
+    const PALETTE: [number, number, number][] = [
+      [200, 136, 30],   // Burnished Amber    — primary accent
+      [223, 160, 64],   // Amber light        — warm highlight
+      [160, 104, 14],   // Amber deep         — warm shadow
+      [45,  79,  160],  // Cobalt Depth       — structural contrast
+      [61,  98,  184],  // Cobalt mid         — secondary support
+    ];
 
-    /* ── Streaks (garis cahaya diagonal) ── */
-    const streaks: Streak[] = [];
-    const STREAK_COUNT = 6;
+    const blobs: Blob[] = [];
+    const BLOB_COUNT = 5;
 
     const resize = () => {
       w = canvas.offsetWidth;
@@ -49,120 +63,108 @@ export default function AnimatedBackground() {
       canvas.height = h;
     };
 
-    const initParticles = () => {
-      particles.length = 0;
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
-        particles.push({
+    const initBlobs = () => {
+      blobs.length = 0;
+      // Blobs 0,1,2 = amber family  → dominant
+      // Blob 3      = cobalt         → subtle contrast
+      // Blob 4      = cobalt mid     → very subtle
+      const assignments = [
+        [0, 1],  // amber ↔ amber-light
+        [1, 2],  // amber-light ↔ amber-deep
+        [0, 2],  // amber ↔ amber-deep
+        [3, 4],  // cobalt ↔ cobalt-mid   (smaller radius)
+        [2, 0],  // amber-deep ↔ amber
+      ];
+      for (let i = 0; i < BLOB_COUNT; i++) {
+        const [ci, ci2] = assignments[i];
+        const isCobalt = i === 3 || i === 4;
+        blobs.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: -Math.random() * 0.4 - 0.1,
-          size: Math.random() * 1.8 + 0.4,
-          alpha: Math.random() * 0.5 + 0.1,
-          alphaDir: Math.random() > 0.5 ? 1 : -1,
-        });
-      }
-    };
-
-    const initStreaks = () => {
-      streaks.length = 0;
-      for (let i = 0; i < STREAK_COUNT; i++) {
-        streaks.push({
-          x: Math.random() * w * 1.5 - w * 0.25,
-          y: Math.random() * h,
-          len: Math.random() * 200 + 120,
-          alpha: Math.random() * 0.12 + 0.04,
-          speed: Math.random() * 0.6 + 0.3,
-          angle: -Math.PI / 6 + (Math.random() - 0.5) * 0.4,
-          width: Math.random() * 1.2 + 0.4,
+          // cobalt blobs smaller to stay at ~17% visual weight
+          r: Math.min(w, h) * (isCobalt ? 0.16 + Math.random() * 0.12 : 0.28 + Math.random() * 0.20),
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: (Math.random() - 0.5) * 0.18,
+          phase: Math.random() * Math.PI * 2,
+          phaseSpeed: 0.003 + Math.random() * 0.004,
+          colorA: PALETTE[ci],
+          colorB: PALETTE[ci2],
         });
       }
     };
 
     resize();
-    initParticles();
-    initStreaks();
-    window.addEventListener("resize", () => { resize(); initParticles(); initStreaks(); });
+    initBlobs();
 
-    let t = 0;
+    const onResize = () => { resize(); initBlobs(); };
+    window.addEventListener("resize", onResize);
+
+    const lerpColor = (
+      a: [number, number, number],
+      b: [number, number, number],
+      t: number
+    ): [number, number, number] => [
+      Math.round(a[0] + (b[0] - a[0]) * t),
+      Math.round(a[1] + (b[1] - a[1]) * t),
+      Math.round(a[2] + (b[2] - a[2]) * t),
+    ];
 
     const draw = () => {
-      t += 0.008;
       ctx.clearRect(0, 0, w, h);
 
-      /* ── 1. Aurora glow orbs ── */
-      const orbs = [
-        { cx: w * 0.72, cy: h * 0.35, r: 320, phase: 0 },
-        { cx: w * 0.15, cy: h * 0.6,  r: 220, phase: 1.8 },
-        { cx: w * 0.5,  cy: h * 0.1,  r: 180, phase: 3.5 },
-      ];
-      for (const o of orbs) {
-        const pulse = Math.sin(t + o.phase) * 0.06 + 0.94;
-        const grad = ctx.createRadialGradient(o.cx, o.cy, 0, o.cx, o.cy, o.r * pulse);
-        grad.addColorStop(0,   "rgba(212,175,122,0.09)");
-        grad.addColorStop(0.5, "rgba(184,146,90,0.04)");
-        grad.addColorStop(1,   "rgba(8,8,13,0)");
+      // Vignette — pulls edges toward base #080D18
+      const vignette = ctx.createRadialGradient(w * 0.5, h * 0.5, 0, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+      vignette.addColorStop(0, "rgba(8,13,24,0)");
+      vignette.addColorStop(1, "rgba(8,13,24,0.6)");
+
+      for (const b of blobs) {
+        b.phase += b.phaseSpeed;
+        const pulse = Math.sin(b.phase) * 0.12;
+        const r = b.r * (1 + pulse);
+
+        b.x += b.vx;
+        b.y += b.vy;
+
+        if (b.x < -r * 0.4) b.vx = Math.abs(b.vx);
+        if (b.x > w + r * 0.4) b.vx = -Math.abs(b.vx);
+        if (b.y < -r * 0.4) b.vy = Math.abs(b.vy);
+        if (b.y > h + r * 0.4) b.vy = -Math.abs(b.vy);
+
+        const t = (Math.sin(b.phase * 0.7) + 1) / 2;
+        const [cr, cg, cb] = lerpColor(b.colorA, b.colorB, t);
+
+        const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, r);
+        grad.addColorStop(0,    `rgba(${cr},${cg},${cb},0.13)`);
+        grad.addColorStop(0.45, `rgba(${cr},${cg},${cb},0.06)`);
+        grad.addColorStop(1,    `rgba(${cr},${cg},${cb},0)`);
+
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(o.cx, o.cy, o.r * pulse, 0, Math.PI * 2);
+        ctx.ellipse(
+          b.x, b.y,
+          r * (1 + Math.sin(b.phase * 1.3) * 0.08),
+          r * (1 + Math.cos(b.phase * 0.9) * 0.08),
+          b.phase * 0.15,
+          0, Math.PI * 2
+        );
         ctx.fill();
       }
 
-      /* ── 2. Diagonal streaks ── */
-      for (const s of streaks) {
-        const dx = Math.cos(s.angle) * s.len;
-        const dy = Math.sin(s.angle) * s.len;
-        const grad = ctx.createLinearGradient(s.x, s.y, s.x + dx, s.y + dy);
-        grad.addColorStop(0,   `rgba(232,201,137,0)`);
-        grad.addColorStop(0.4, `rgba(212,175,122,${s.alpha})`);
-        grad.addColorStop(0.7, `rgba(232,201,137,${s.alpha * 0.7})`);
-        grad.addColorStop(1,   `rgba(232,201,137,0)`);
-        ctx.beginPath();
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = s.width;
-        ctx.globalAlpha = 1;
-        ctx.moveTo(s.x, s.y);
-        ctx.lineTo(s.x + dx, s.y + dy);
-        ctx.stroke();
+      // Vignette overlay
+      ctx.fillStyle = vignette;
+      ctx.fillRect(0, 0, w, h);
 
-        // Move streak
-        s.x += Math.cos(s.angle + Math.PI / 2) * s.speed;
-        s.y += Math.sin(s.angle + Math.PI / 2) * s.speed;
-
-        // Reset when off screen
-        if (s.y > h + 50 || s.x > w + 200 || s.x < -200) {
-          s.x = Math.random() * w * 1.5 - w * 0.25;
-          s.y = -80;
-          s.alpha = Math.random() * 0.12 + 0.04;
-        }
+      // Subtle grain texture for depth
+      ctx.globalAlpha = 0.016;
+      for (let i = 0; i < 180; i++) {
+        const gx = Math.random() * w;
+        const gy = Math.random() * h;
+        const gs = Math.random() * 1.5;
+        const bright = Math.random() * 255;
+        ctx.fillStyle = `rgb(${bright},${bright},${bright})`;
+        ctx.fillRect(gx, gy, gs, gs);
       }
-
-      /* ── 3. Floating gold particles ── */
       ctx.globalAlpha = 1;
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.alpha += p.alphaDir * 0.004;
-        if (p.alpha > 0.65 || p.alpha < 0.05) p.alphaDir *= -1;
-
-        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-        if (p.x < -10) p.x = w + 10;
-        if (p.x > w + 10) p.x = -10;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(212,175,122,${p.alpha})`;
-        ctx.fill();
-      }
-
-      /* ── 4. Horizontal scan line (subtle, slow) ── */
-      const scanY = ((t * 0.12) % 1) * h;
-      const scanGrad = ctx.createLinearGradient(0, scanY - 60, 0, scanY + 60);
-      scanGrad.addColorStop(0,   "rgba(212,175,122,0)");
-      scanGrad.addColorStop(0.5, "rgba(212,175,122,0.025)");
-      scanGrad.addColorStop(1,   "rgba(212,175,122,0)");
-      ctx.fillStyle = scanGrad;
-      ctx.fillRect(0, scanY - 60, w, 120);
 
       raf = requestAnimationFrame(draw);
     };
@@ -170,7 +172,7 @@ export default function AnimatedBackground() {
     raf = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
@@ -179,6 +181,7 @@ export default function AnimatedBackground() {
       ref={canvasRef}
       className="absolute inset-0 w-full h-full pointer-events-none"
       style={{ zIndex: 0 }}
+      aria-hidden="true"
     />
   );
 }

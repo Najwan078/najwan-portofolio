@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -6,6 +6,7 @@ import { MessageCircle, Mail, Linkedin, Instagram, Github, Send, CheckCircle2, A
 import { contact } from "@/lib/data";
 import { useLanguage } from "@/context/LanguageContext";
 import { t } from "@/lib/translations";
+import ParticleBackground3D from "./ParticleBackground3D";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -51,7 +52,8 @@ export default function Contact() {
   );
 
   return (
-    <section id="contact" className="relative py-28 px-6 md:px-10">
+    <section id="contact" className="relative py-28 px-6 md:px-10 overflow-hidden">
+      <ParticleBackground3D variant="contact" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
       <div className="mx-auto max-w-3xl text-center">

@@ -8,7 +8,8 @@ import { contact } from "@/lib/data";
 import { t } from "@/lib/translations";
 import { useLanguage } from "@/context/LanguageContext";
 import MagneticButton from "./MagneticButton";
-import AnimatedBackground from "./AnimatedBackground";
+import ParticleBackground3D from "./ParticleBackground3D";
+import InteractiveProfile3D from "./InteractiveProfile3D";
 
 function TypewriterRole({ roles }: { roles: string[] }) {
   const [wordIndex, setWordIndex] = useState(0);
@@ -143,8 +144,8 @@ export default function Hero() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [cvOpen]);
   return (
-    <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden" style={{ background: "#08080D" }}>
-      <AnimatedBackground />
+    <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden" style={{ background: "#080D18" }}>
+      <ParticleBackground3D variant="hero" />
 
       {/* vertical social icons, animate in from the left */}
       <motion.div
@@ -295,15 +296,15 @@ export default function Hero() {
             custom={5}
             className="mt-8 flex items-center gap-6 border-t border-white/10 pt-5 w-full max-w-md"
           >
-            <div>
+            <div className="flex flex-col items-center">
               <p className="font-display font-bold text-xl sm:text-2xl text-mist-100"><CountUp to={4} /></p>
               <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">{tr.stats.projects}</p>
             </div>
-            <div>
+            <div className="flex flex-col items-center">
               <p className="font-display font-bold text-xl sm:text-2xl text-mist-100"><CountUp to={1} duration={0.8} /></p>
               <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">{tr.stats.freelance}</p>
             </div>
-            <div>
+            <div className="flex flex-col items-center">
               <p className="font-display font-bold text-xl sm:text-2xl text-mist-100"><CountUp to={4} /></p>
               <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">{tr.stats.semester}</p>
             </div>
@@ -317,19 +318,15 @@ export default function Hero() {
           transition={{ duration: 1.0, delay: 0.2, ease: "easeOut" }}
           className="flex flex-col items-center justify-center flex-shrink-0 relative order-1 md:order-2 w-full md:w-[48%]"
         >
-          {/* Faint gold glow behind photo */}
+          {/* Amber & Cobalt ambient glow behind 3D card */}
           <div
             className="absolute inset-0 rounded-full blur-[140px] pointer-events-none"
-            style={{ background: "radial-gradient(ellipse, rgba(212,175,55,0.20) 0%, transparent 70%)" }}
+            style={{ background: "radial-gradient(ellipse, rgba(200,136,30,0.22) 0%, rgba(45,79,160,0.12) 50%, transparent 70%)" }}
           />
 
-          <Image
-            src="/profile_nobg.png"
+          <InteractiveProfile3D
+            imageSrc="/profile_nobg.png"
             alt="Muhammad Najwan Pratomo"
-            width={829}
-            height={898}
-            className="relative w-[200px] sm:w-[280px] md:w-full md:max-w-[560px] h-auto object-contain drop-shadow-[0_8px_40px_rgba(0,0,0,0.6)]"
-            priority
           />
         </motion.div>
       </div>

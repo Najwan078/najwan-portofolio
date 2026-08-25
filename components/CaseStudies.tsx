@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, AlertCircle, Lightbulb, TrendingUp } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { t } from "@/lib/translations";
+import ParticleBackground3D from "./ParticleBackground3D";
 
 const labelIcons = [AlertCircle, Lightbulb, TrendingUp] as const;
 
@@ -18,7 +19,8 @@ export default function CaseStudies() {
   ];
 
   return (
-    <section className="relative py-24 px-6 md:px-10">
+    <section className="relative py-24 px-6 md:px-10 overflow-hidden">
+      <ParticleBackground3D variant="casestudies" />
       <div className="mx-auto max-w-6xl">
         <h2 className="font-display font-bold text-3xl sm:text-4xl text-mist-100 max-w-2xl">
           {tr.heading}
