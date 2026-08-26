@@ -193,3 +193,12 @@ p {
 .nav-underline:hover::after {
   transform: scaleX(1);
 }
+
+/* ── Custom Cursor: hide default browser cursor on desktop fine pointer ── */
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active *,
+  html.custom-cursor-active body {
+    cursor: none !important;
+  }
+}

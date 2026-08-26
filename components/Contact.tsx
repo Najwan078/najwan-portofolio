@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, Mail, Linkedin, Instagram, Github, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { MessageCircle, Linkedin, Instagram, Github, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { contact } from "@/lib/data";
 import { useLanguage } from "@/context/LanguageContext";
 import { t } from "@/lib/translations";
@@ -56,7 +56,7 @@ export default function Contact() {
       <ParticleBackground3D variant="contact" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
-      <div className="mx-auto max-w-3xl text-center">
+      <div className="relative z-10 mx-auto max-w-3xl text-center">
         <h2 className="font-display font-bold text-3xl sm:text-4xl text-mist-100">
           {tr.heading} <span className="text-gradient-gold">{tr.headingHighlight}</span>{tr.headingEnd}
         </h2>
@@ -86,7 +86,7 @@ export default function Contact() {
                 </div>
                 <button
                   onClick={() => setStatus("idle")}
-                  className="mt-2 text-sm text-gold-400 hover:text-gold-300 transition-colors underline underline-offset-4"
+                  className="mt-2 text-sm text-gold-400 hover:text-gold-300 transition-colors underline underline-offset-4 cursor-pointer"
                 >
                   {tr.success.again}
                 </button>
@@ -97,22 +97,26 @@ export default function Contact() {
           {status !== "success" && (
             <>
               <div className="grid sm:grid-cols-2 gap-4">
-                <input
-                  type="text"
-                  placeholder={tr.form.name}
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  disabled={status === "loading"}
-                  className="rounded-xl bg-ink-800 border border-white/10 px-4 py-3 text-sm text-mist-100 placeholder:text-mist-400 focus:outline-none focus:border-gold-500/50 disabled:opacity-50 transition-colors"
-                />
-                <input
-                  type="email"
-                  placeholder={tr.form.email}
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  disabled={status === "loading"}
-                  className="rounded-xl bg-ink-800 border border-white/10 px-4 py-3 text-sm text-mist-100 placeholder:text-mist-400 focus:outline-none focus:border-gold-500/50 disabled:opacity-50 transition-colors"
-                />
+                <div>
+                  <input
+                    type="text"
+                    placeholder={tr.form.name}
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    disabled={status === "loading"}
+                    className="w-full rounded-xl bg-ink-800 border border-white/10 px-4 py-3 text-sm text-mist-100 placeholder:text-mist-400 focus:outline-none focus:border-gold-500/50 disabled:opacity-50 transition-colors"
+                  />
+                </div>
+                <div>
+                  <input
+                    type="email"
+                    placeholder={tr.form.email}
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    disabled={status === "loading"}
+                    className="w-full rounded-xl bg-ink-800 border border-white/10 px-4 py-3 text-sm text-mist-100 placeholder:text-mist-400 focus:outline-none focus:border-gold-500/50 disabled:opacity-50 transition-colors"
+                  />
+                </div>
               </div>
 
               <textarea
@@ -142,7 +146,7 @@ export default function Contact() {
                 <button
                   onClick={handleSendEmail}
                   disabled={status === "loading"}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-ink-950 hover:bg-gold-400 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-ink-950 hover:bg-gold-400 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {status === "loading" ? (
                     <><Loader2 size={16} className="animate-spin" />{tr.sending}</>
@@ -155,7 +159,7 @@ export default function Contact() {
                   href={`https://wa.me/${contact.whatsapp}?text=${waMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-mist-100 hover:border-emerald-400/60 hover:text-emerald-400 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-mist-100 hover:border-emerald-400/60 hover:text-emerald-400 transition-colors cursor-pointer"
                 >
                   <MessageCircle size={16} /> {tr.whatsapp}
                 </a>
@@ -164,10 +168,35 @@ export default function Contact() {
           )}
         </motion.div>
 
-        <div className="mt-8 flex items-center justify-center gap-6">
-          <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="text-mist-400 hover:text-gold-400 transition-colors" aria-label="LinkedIn"><Linkedin size={20} /></a>
-          <a href={contact.instagram} target="_blank" rel="noopener noreferrer" className="text-mist-400 hover:text-gold-400 transition-colors" aria-label="Instagram"><Instagram size={20} /></a>
-          <a href={contact.github} target="_blank" rel="noopener noreferrer" className="text-mist-400 hover:text-gold-400 transition-colors" aria-label="GitHub"><Github size={20} /></a>
+        {/* Social Links with ample 44x44px touch target, glass border and gold hover */}
+        <div className="mt-8 flex items-center justify-center gap-4 relative z-20">
+          <a
+            href={contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center w-11 h-11 rounded-full border border-white/12 bg-white/5 text-mist-300 hover:text-gold-400 hover:border-gold-400/60 hover:bg-gold-500/10 hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto shadow-sm"
+            aria-label="LinkedIn"
+          >
+            <Linkedin size={19} />
+          </a>
+          <a
+            href={contact.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center w-11 h-11 rounded-full border border-white/12 bg-white/5 text-mist-300 hover:text-gold-400 hover:border-gold-400/60 hover:bg-gold-500/10 hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto shadow-sm"
+            aria-label="Instagram"
+          >
+            <Instagram size={19} />
+          </a>
+          <a
+            href={contact.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center w-11 h-11 rounded-full border border-white/12 bg-white/5 text-mist-300 hover:text-gold-400 hover:border-gold-400/60 hover:bg-gold-500/10 hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto shadow-sm"
+            aria-label="GitHub"
+          >
+            <Github size={19} />
+          </a>
         </div>
       </div>
     </section>

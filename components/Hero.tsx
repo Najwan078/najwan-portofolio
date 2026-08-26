@@ -152,7 +152,7 @@ export default function Hero() {
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6, delay: 0.9, ease: "easeOut" }}
-        className="hidden lg:flex flex-col items-center gap-5 absolute left-8 top-1/2 -translate-y-1/2 z-10"
+        className="hidden lg:flex flex-col items-center gap-4 absolute left-8 top-1/2 -translate-y-1/2 z-30 pointer-events-auto"
       >
         {socialLinks.map((s, i) => (
           <motion.a
@@ -163,11 +163,11 @@ export default function Hero() {
             aria-label={s.label}
             initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
-            whileHover={{ scale: 1.28, y: -3 }}
-            transition={{ duration: 0.4, delay: 1.0 + i * 0.1 }}
-            className="text-mist-400 hover:text-gold-400 transition-colors"
+            whileHover={{ scale: 1.25, y: -2 }}
+            transition={{ duration: 0.3, delay: 1.0 + i * 0.1 }}
+            className="flex items-center justify-center w-10 h-10 rounded-full text-mist-400 hover:text-gold-400 hover:bg-white/5 hover:border hover:border-white/10 transition-all cursor-pointer pointer-events-auto"
           >
-            <s.Icon size={18} />
+            <s.Icon size={19} />
           </motion.a>
         ))}
         <div className="w-px h-16 bg-white/15 mt-1" />

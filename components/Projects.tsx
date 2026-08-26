@@ -45,7 +45,7 @@ export default function Projects() {
   );
 
   return (
-    <section id="projects" className="relative py-24 overflow-hidden">
+    <section id="projects" className="relative py-20 pb-10 overflow-x-hidden">
       <ParticleBackground3D variant="projects" />
 
       {/* Section Header */}

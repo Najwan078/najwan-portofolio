@@ -11,7 +11,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import IntroDoor from "@/components/IntroDoor";
 import CaseStudies from "@/components/CaseStudies";
-import CursorSpotlight from "@/components/CursorSpotlight";
+import ConstellationCursor from "@/components/ConstellationCursor";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import { LanguageProvider } from "@/context/LanguageContext";
 
@@ -22,7 +22,7 @@ export default function Home() {
     <LanguageProvider>
     <main className="relative">
       <ScrollProgressBar />
-      <CursorSpotlight />
+      <ConstellationCursor />
 
       {/* ── Intro video overlay ── */}
       {!introDone && <IntroDoor onComplete={() => setIntroDone(true)} />}
