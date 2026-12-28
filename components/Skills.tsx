@@ -158,7 +158,7 @@ function SkillCard({
     <div
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="card-solid rounded-2xl px-8 py-8 sm:px-14 sm:py-10 flex flex-col items-center gap-3 w-36 sm:w-56 cursor-default border border-white/10 hover:border-gold-400/50 transition-colors duration-300 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
+      className="card-surface rounded-2xl px-8 py-8 sm:px-14 sm:py-10 flex flex-col items-center gap-3 w-36 sm:w-56 cursor-default hover:border-gold-400/40 transition-colors duration-300"
     >
       <div ref={iconRef} className="flex items-center justify-center will-change-transform">
         <IconComponent size={44} className="text-gold-400" color="#C8881E" />

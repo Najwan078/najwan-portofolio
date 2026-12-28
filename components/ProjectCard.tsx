@@ -116,12 +116,12 @@ export default function ProjectCard({
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="group relative card-solid rounded-2xl overflow-hidden transition-all duration-300 hover:border-gold-400/35 cursor-default"
+        className="group relative card-solid rounded-2xl overflow-hidden transition-colors duration-300 hover:border-gold-400/40 cursor-default"
       >
         {project.image && (
           <div className="relative w-full h-48 overflow-hidden border-b border-white/10 bg-ink-800">
             {!loaded && (
-              <div className="absolute inset-0 animate-pulse bg-gradient-to-r from-ink-800 via-ink-700 to-ink-800 bg-[length:200%_100%]" />
+              <div className="absolute inset-0 animate-pulse bg-ink-800" />
             )}
             <Image
               src={project.image}
@@ -132,21 +132,18 @@ export default function ProjectCard({
                 loaded ? "opacity-100" : "opacity-0"
               }`}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink-900/80 via-transparent to-transparent" />
-            {/* top gold line on hover */}
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-400/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#141E35]/80 via-transparent to-transparent" />
           </div>
         )}
 
         <div className="p-6 sm:p-7">
-          <div className="flex items-start justify-between mb-4">
-            <span className="eyebrow text-gold-400">
-              #{project.index} · {project.category}
+          <div className="flex items-start justify-between mb-3">
+            <span className="text-xs font-medium text-gold-400">
+              {project.category}
             </span>
             {project.status === "live" && (
-              <span className="inline-flex items-center gap-1.5 eyebrow text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                live
+              <span className="text-xs font-medium text-emerald-400">
+                Live
               </span>
             )}
           </div>
@@ -155,7 +152,7 @@ export default function ProjectCard({
             {project.title}
           </h3>
 
-          <p className="text-sm text-mist-400 leading-relaxed mb-5">
+          <p className="text-sm text-mist-300 leading-relaxed mb-5">
             {project.description}
           </p>
 
@@ -163,7 +160,7 @@ export default function ProjectCard({
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="eyebrow rounded-md border border-white/10 px-2 py-1 text-mist-300 hover:border-gold-400/30 hover:text-gold-400/80 transition-colors cursor-default"
+                className="text-xs rounded-md border border-white/12 bg-ink-950/45 px-2.5 py-1 text-mist-100/90"
               >
                 {tech}
               </span>

@@ -29,11 +29,11 @@ export default function About() {
               <WordReveal key={lang + "-h1"} text={tr.heading1} />
             </h2>
 
-            <div className="flex flex-wrap gap-3 mb-7">
+            <div className="flex flex-wrap gap-x-8 gap-y-4 border-y border-white/10 py-5 mb-8">
               {tr.facts.map((f) => (
-                <div key={f.label} className="card-solid rounded-xl px-4 py-2.5">
-                  <p className="eyebrow text-mist-400">{f.label}</p>
-                  <p className="text-sm font-semibold text-gold-400">{f.value}</p>
+                <div key={f.label}>
+                  <p className="text-xs text-mist-400">{f.label}</p>
+                  <p className="text-sm font-semibold text-gold-400 mt-0.5">{f.value}</p>
                 </div>
               ))}
             </div>
@@ -41,7 +41,7 @@ export default function About() {
             {tr.bio.map((paragraph, pi) => (
               <p
                 key={pi}
-                className={`${pi > 0 ? "mt-4 " : ""}text-mist-400 leading-relaxed`}
+                className={`${pi > 0 ? "mt-4 " : ""}text-mist-300 leading-relaxed max-w-prose`}
               >
                 {paragraph.map((seg, si) =>
                   seg.h ? (
@@ -63,9 +63,9 @@ export default function About() {
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-mist-100 leading-tight mb-6">
               <WordReveal key={lang + "-h2"} text={tr.heading2} />
             </h2>
-            <p className="text-mist-400 leading-relaxed mb-6">{tr.sub2}</p>
+            <p className="text-mist-300 leading-relaxed mb-8 max-w-prose">{tr.sub2}</p>
 
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid sm:grid-cols-2 gap-x-8 gap-y-7">
               {tr.principles.map((pr, i) => {
                 const Icon = icons[i];
                 return (
@@ -73,19 +73,13 @@ export default function About() {
                     key={pr.label}
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: false, margin: "-60px" }}
-                    transition={{ duration: 0.4, delay: 0.1 + i * 0.08 }}
-                    whileHover={{ y: -3 }}
-                    className="group relative card-solid rounded-2xl p-5 transition-all duration-300 hover:border-gold-400/40 overflow-hidden"
+                    viewport={{ once: true, margin: "-60px" }}
+                    transition={{ duration: 0.4, delay: 0.06 + i * 0.06 }}
+                    className="border-t border-white/10 pt-5"
                   >
-                    {/* top gold accent line on hover */}
-                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-400/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    {/* icon box */}
-                    <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gold-400/10 border border-gold-400/20 group-hover:bg-gold-400/15 transition-colors">
-                      <Icon size={18} className="text-gold-400" />
-                    </div>
+                    <Icon size={18} className="text-gold-400 mb-3" />
                     <p className="text-sm font-semibold text-mist-100 mb-1.5">{pr.label}</p>
-                    <p className="text-xs text-mist-400 leading-relaxed">{pr.detail}</p>
+                    <p className="text-sm text-mist-300/85 leading-relaxed">{pr.detail}</p>
                   </motion.div>
                 );
               })}

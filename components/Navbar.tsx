@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -45,8 +45,8 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto max-w-6xl px-6 md:px-10 h-16 flex items-center justify-between">
-        <a href="#" className="font-display font-bold text-mist-100 tracking-tight">
-          NP<span className="text-gold-500"></span>
+        <a href="#" className="font-display font-bold text-lg text-mist-100 tracking-tight">
+          NP
         </a>
 
         <ul className="hidden md:flex items-center gap-8">
@@ -54,7 +54,7 @@ export default function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="nav-underline eyebrow text-mist-400 hover:text-gold-400 transition-colors"
+                className="nav-underline text-sm font-medium text-mist-300 hover:text-gold-400 transition-colors"
               >
                 {link.label}
               </a>

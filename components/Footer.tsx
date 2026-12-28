@@ -4,7 +4,7 @@ import { Linkedin, Instagram, Github } from "lucide-react";
 export default function Footer() {
   return (
     <footer className="border-t border-white/5 py-8 px-6 md:px-10 relative z-20">
-      <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mist-400 eyebrow">
+      <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mist-400 font-body">
         <p>Muhammad Najwan Pratomo · Portofolio {new Date().getFullYear()}</p>
         <div className="flex items-center gap-4">
           <a

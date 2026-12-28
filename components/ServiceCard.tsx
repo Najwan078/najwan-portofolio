@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import type { Service } from "@/lib/data";
 import { contact } from "@/lib/data";
@@ -15,53 +15,41 @@ export default function ServiceCard({ service, delay = 0 }: { service: Service; 
   const description = lang === "en" && service.descriptionEn ? service.descriptionEn : service.description;
   const deliverables = lang === "en" && service.deliverablesEn ? service.deliverablesEn : service.deliverables;
 
-  // 3D tilt + zoom on hover
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5, -5]), { stiffness: 260, damping: 26 });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-5, 5]), { stiffness: 260, damping: 26 });
-  const scale = useSpring(1, { stiffness: 300, damping: 24 });
-
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-    scale.set(1.03);
-  }
-  function handleMouseLeave() {
-    mouseX.set(0);
-    mouseY.set(0);
-    scale.set(1);
-  }
-
   return (
-    <div style={{ perspective: 900 }}>
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, margin: "-80px" }}
-        transition={{ duration: 0.55, delay, ease: "easeOut" }}
-        style={{ rotateX, rotateY, scale, transformStyle: "preserve-3d" }}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="group relative card-solid rounded-2xl p-7 flex flex-col cursor-default overflow-hidden transition-colors duration-300 hover:border-gold-400/40"
-      >
-        {/* top gold accent line on hover */}
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-400/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5, delay, ease: "easeOut" }}
+      className="group grid md:grid-cols-12 gap-6 md:gap-8 py-9 md:py-11 px-4 -mx-4 rounded-xl transition-colors duration-200 hover:bg-[#141E35]/70 items-start"
+    >
+      {/* Left: package name & price */}
+      <div className="md:col-span-4">
+        <h3 className="font-display font-semibold text-xl sm:text-2xl text-mist-100 group-hover:text-gold-400 transition-colors">
+          {name}
+        </h3>
+        <p className="mt-2 font-body text-lg font-semibold text-gold-400 tabular-nums">
+          {service.price}
+        </p>
+      </div>
 
-        <h3 className="font-display font-semibold text-lg text-mist-100 mb-1">{name}</h3>
-        <p className="text-2xl font-display font-bold text-gold-400 mb-4">{service.price}</p>
-        <p className="text-sm text-mist-400 leading-relaxed mb-6">{description}</p>
-
-        <ul className="space-y-2.5 mb-8 flex-1">
+      {/* Middle: description & deliverables */}
+      <div className="md:col-span-5">
+        <p className="text-sm sm:text-base text-mist-300 leading-relaxed mb-5">
+          {description}
+        </p>
+        <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
           {deliverables.map((d) => (
-            <li key={d} className="flex items-start gap-2 text-sm text-mist-300">
-              <Check size={16} className="text-gold-400 mt-0.5 shrink-0" />
-              {d}
+            <li key={d} className="flex items-start gap-2.5 text-sm text-mist-100/90">
+              <Check size={15} className="text-gold-400 mt-1 shrink-0" />
+              <span>{d}</span>
             </li>
           ))}
         </ul>
+      </div>
 
+      {/* Right: action */}
+      <div className="md:col-span-3 flex md:justify-end md:pt-1">
         <a
           href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
             lang === "en"
@@ -70,11 +58,11 @@ export default function ServiceCard({ service, delay = 0 }: { service: Service; 
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-mist-100 hover:border-gold-400/60 hover:text-gold-400 transition-colors"
+          className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-2.5 text-sm font-semibold text-mist-100 hover:border-gold-400 hover:bg-gold-500 hover:text-ink-950 transition-colors whitespace-nowrap"
         >
           {tr.cta}
         </a>
-      </motion.div>
-    </div>
+      </div>
+    </motion.div>
   );
 }

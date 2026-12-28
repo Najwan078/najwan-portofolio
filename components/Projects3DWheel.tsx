@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useRef, useState, useEffect, useCallback, Suspense } from "react";
 import Image from "next/image";
@@ -10,17 +10,17 @@ import type { Project } from "@/lib/data";
 import type { Lang } from "@/lib/translations";
 
 const CFG = {
-  radius: 2.8,
-  autoSpeed: 0.16,
+  radius: 2.9,
+  autoSpeed: 0.14,
   dragFactor: 0.005,
   momentumDecay: 0.93,
-  cardW: 200,
-  cardH: 260,
-  scaleMin: 0.50,
+  cardW: 232,
+  cardH: 292,
+  scaleMin: 0.56,
   scaleMax: 1.0,
-  opacityMin: 0.20,
+  opacityMin: 0.30,
   opacityMax: 1.0,
-  brightnessMin: 0.55,
+  brightnessMin: 0.65,
   brightnessMax: 1.0,
 } as const;
 
@@ -94,9 +94,9 @@ function ProjectDetailModal({
         ref={cardRef}
         className="relative w-full max-w-lg rounded-2xl overflow-hidden"
         style={{
-          background: "rgba(10,12,20,0.98)",
-          border: "1px solid rgba(200,136,30,0.30)",
-          boxShadow: "0 0 60px rgba(200,136,30,0.18), 0 32px 80px rgba(0,0,0,0.8)",
+          background: "#141E35",
+          border: "1px solid rgba(237,237,244,0.16)",
+          boxShadow: "0 24px 64px rgba(0,0,0,0.7)",
           maxHeight: "90vh", overflowY: "auto",
         }}
         onClick={(e) => e.stopPropagation()}
@@ -104,34 +104,31 @@ function ProjectDetailModal({
         <button
           onClick={(e) => { e.stopPropagation(); handleClose(); }}
           aria-label="Close detail"
-          className="absolute top-3 right-3 z-10 flex items-center justify-center w-8 h-8 rounded-full border border-white/15 text-mist-300 hover:text-mist-100 hover:border-gold-400/50 transition-all duration-150"
-          style={{ background: "rgba(10,12,20,0.90)" }}
+          className="absolute top-3 right-3 z-10 flex items-center justify-center w-8 h-8 rounded-full border border-white/20 text-mist-100 hover:border-gold-400/60 transition-all duration-150"
+          style={{ background: "rgba(8,13,24,0.85)" }}
         >
           <X size={14} />
         </button>
         {project.image && (
           <div className="relative w-full h-48 sm:h-56 shrink-0 overflow-hidden bg-ink-900">
             <Image src={project.image} alt={project.title} fill quality={95} sizes="(max-width:640px) 100vw,512px" className="object-cover object-top" priority />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent" />
-            <div className="absolute bottom-3 left-4 flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded-full bg-ink-950/90 border border-gold-400/60 text-[10px] font-mono text-gold-400 font-bold">#{project.index}</span>
-              {project.status === "live" && (
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />live
-                </span>
-              )}
-            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#141E35] via-transparent to-transparent" />
           </div>
         )}
-        <div className="p-5 sm:p-6">
-          <span className="text-[10px] font-mono tracking-widest uppercase text-gold-400 font-semibold">{category}</span>
-          <h2 className="font-display font-bold text-lg sm:text-xl text-mist-100 leading-snug mt-1 mb-3">{project.title}</h2>
-          <p className="text-sm text-mist-300 leading-relaxed mb-4">{description}</p>
-          <div className="mb-5">
-            <p className="text-[9px] font-mono tracking-widest uppercase text-mist-500 mb-2">Tech Stack</p>
+        <div className="p-6 sm:p-7">
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <span className="text-xs font-medium text-gold-400">{category}</span>
+            {project.status === "live" && (
+              <span className="text-xs font-medium text-emerald-400">Live</span>
+            )}
+          </div>
+          <h2 className="font-display font-bold text-xl sm:text-2xl text-mist-100 leading-snug mb-3">{project.title}</h2>
+          <p className="text-sm text-mist-300 leading-relaxed mb-5">{description}</p>
+          <div className="mb-6">
+            <p className="text-xs font-medium text-mist-400 mb-2">Stack</p>
             <div className="flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
-                <span key={tech} className="text-[11px] font-mono rounded-md px-2.5 py-1 border border-white/10 text-mist-200 bg-white/5 font-medium">{tech}</span>
+                <span key={tech} className="text-xs rounded-md px-2.5 py-1 border border-white/15 text-mist-100 bg-ink-950/50">{tech}</span>
               ))}
             </div>
           </div>
@@ -199,40 +196,37 @@ function WheelCard({
           onMouseLeave={() => { setHovered(false); onUnhover(); }}
         >
           <div
-            className={`relative w-full h-full flex flex-col rounded-xl overflow-hidden border transition-all duration-200 ${hovered ? "border-gold-400/80 shadow-[0_0_28px_rgba(200,136,30,0.45)] ring-1 ring-gold-400/40" : "border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.75)]"}`}
-            style={{ background: "rgba(10,12,20,0.96)", backdropFilter: "blur(16px)" }}
+            className={`relative w-full h-full flex flex-col rounded-xl overflow-hidden border transition-all duration-200 ${hovered ? "border-gold-400/70 shadow-[0_14px_40px_rgba(0,0,0,0.65)]" : "border-white/15 shadow-[0_10px_28px_rgba(0,0,0,0.55)]"}`}
+            style={{ background: "#141E35" }}
           >
             {project.image && (
-              <div className="relative w-full h-[92px] shrink-0 overflow-hidden border-b border-white/8 bg-ink-900">
-                {!imgLoaded && <div className="absolute inset-0 animate-pulse bg-gradient-to-r from-ink-900 via-ink-800 to-ink-900" />}
-                <Image src={project.image} alt={project.title} fill quality={85} sizes="200px" onLoad={() => setImgLoaded(true)}
+              <div className="relative w-full h-[112px] shrink-0 overflow-hidden border-b border-white/10 bg-ink-900">
+                {!imgLoaded && <div className="absolute inset-0 animate-pulse bg-ink-800" />}
+                <Image src={project.image} alt={project.title} fill quality={85} sizes="232px" onLoad={() => setImgLoaded(true)}
                   className={`object-cover object-top transition-transform duration-500 ${hovered ? "scale-105" : "scale-100"} ${imgLoaded ? "opacity-100" : "opacity-0"}`} />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
-                <div className="absolute top-2 right-2 px-1.5 py-0.5 rounded-full bg-ink-950/90 border border-gold-400/50 text-[9px] font-mono text-gold-400 font-bold">#{project.index}</div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#141E35]/70 via-transparent to-transparent" />
               </div>
             )}
-            <div className="flex-1 flex flex-col justify-between p-3 overflow-hidden">
+            <div className="flex-1 flex flex-col justify-between p-4 overflow-hidden">
               <div>
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[9px] font-mono tracking-wider uppercase text-gold-400 font-semibold truncate">{category}</span>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-[11px] font-medium text-gold-400 truncate">{category}</span>
                   {project.status === "live" && (
-                    <span className="inline-flex items-center gap-1 text-[9px] font-mono text-emerald-400">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />live
-                    </span>
+                    <span className="text-[11px] font-medium text-emerald-400 shrink-0">Live</span>
                   )}
                 </div>
-                <h3 className={`font-display font-bold text-[12px] leading-snug mb-1 line-clamp-2 transition-colors ${hovered ? "text-gold-400" : "text-mist-100"}`}>{project.title}</h3>
-                <p className="text-[10px] text-mist-400 line-clamp-2 leading-relaxed">{description}</p>
+                <h3 className={`font-display font-bold text-sm leading-snug mb-1.5 line-clamp-2 transition-colors ${hovered ? "text-gold-400" : "text-mist-100"}`}>{project.title}</h3>
+                <p className="text-xs text-mist-300 line-clamp-2 leading-relaxed">{description}</p>
               </div>
               <div>
-                <div className="flex flex-wrap gap-1 mb-2 max-h-10 overflow-hidden">
-                  {project.stack.slice(0, 4).map((tech) => (
-                    <span key={tech} className="text-[8px] font-mono rounded px-1 py-0.5 border border-white/10 text-mist-300 bg-white/5">{tech}</span>
+                <div className="flex flex-wrap gap-1 mb-2.5 max-h-12 overflow-hidden">
+                  {project.stack.slice(0, 3).map((tech) => (
+                    <span key={tech} className="text-[11px] rounded px-1.5 py-0.5 border border-white/12 text-mist-100/90 bg-ink-950/45">{tech}</span>
                   ))}
                 </div>
-                <div className="pt-1.5 border-t border-white/8 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-gold-400">Click to expand <ArrowUpRight size={11} /></span>
-                  {project.codeUrl && <span className="text-[9px] text-mist-400 flex items-center gap-1"><Github size={10} />Code</span>}
+                <div className="pt-2 border-t border-white/10 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-gold-400">Detail <ArrowUpRight size={12} /></span>
+                  {project.codeUrl && <span className="text-[11px] text-mist-300 flex items-center gap-1"><Github size={11} />Code</span>}
                 </div>
               </div>
             </div>
@@ -276,26 +270,25 @@ function StaticProjectsGrid({ items, lang, reducedMotion }: { items: Project[]; 
             const description = lang === "en" && project.descriptionEn ? project.descriptionEn : project.description;
             return (
               <button key={project.id} onClick={() => setExpandedProject(project)}
-                className="snap-center shrink-0 w-[76vw] max-w-[300px] rounded-2xl overflow-hidden text-left"
-                style={{ background: "rgba(10,12,20,0.96)", border: "1px solid rgba(255,255,255,0.10)", boxShadow: "0 12px 40px rgba(0,0,0,0.6)" }}>
+                className="snap-center shrink-0 w-[78vw] max-w-[310px] rounded-2xl overflow-hidden text-left border border-white/15"
+                style={{ background: "#141E35", boxShadow: "0 12px 32px rgba(0,0,0,0.5)" }}>
                 {project.image && (
-                  <div className="relative w-full h-36 overflow-hidden bg-ink-900">
+                  <div className="relative w-full h-40 overflow-hidden bg-ink-900">
                     <Image src={project.image} alt={project.title} fill quality={85} className="object-cover object-top" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
-                    <div className="absolute top-2 right-2 px-1.5 py-0.5 rounded-full bg-ink-950/90 border border-gold-400/50 text-[9px] font-mono text-gold-400 font-bold">#{project.index}</div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#141E35]/75 via-transparent to-transparent" />
                   </div>
                 )}
                 <div className="p-4 flex flex-col gap-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono tracking-wider uppercase text-gold-400 font-semibold">{category}</span>
-                    {project.status === "live" && <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />live</span>}
+                    <span className="text-xs font-medium text-gold-400">{category}</span>
+                    {project.status === "live" && <span className="text-xs font-medium text-emerald-400">Live</span>}
                   </div>
-                  <h3 className="font-display font-bold text-sm text-mist-100 leading-snug line-clamp-2">{project.title}</h3>
-                  <p className="text-[11px] text-mist-400 line-clamp-2 leading-relaxed">{description}</p>
-                  <div className="flex flex-wrap gap-1 mt-1">
-                    {project.stack.slice(0, 3).map((s) => <span key={s} className="text-[9px] font-mono rounded px-1.5 py-0.5 border border-white/10 text-mist-300 bg-white/5">{s}</span>)}
+                  <h3 className="font-display font-bold text-base text-mist-100 leading-snug line-clamp-2">{project.title}</h3>
+                  <p className="text-xs text-mist-300 line-clamp-2 leading-relaxed">{description}</p>
+                  <div className="flex flex-wrap gap-1.5 mt-1">
+                    {project.stack.slice(0, 3).map((s) => <span key={s} className="text-[11px] rounded px-1.5 py-0.5 border border-white/12 text-mist-100/90 bg-ink-950/45">{s}</span>)}
                   </div>
-                  <div className="pt-2 border-t border-white/8 flex items-center gap-1 text-[11px] font-semibold text-gold-400">Tap to expand <ArrowUpRight size={12} /></div>
+                  <div className="pt-2 border-t border-white/10 flex items-center gap-1 text-xs font-semibold text-gold-400">Detail <ArrowUpRight size={13} /></div>
                 </div>
               </button>
             );
@@ -316,12 +309,12 @@ function StaticProjectsGrid({ items, lang, reducedMotion }: { items: Project[]; 
                 </div>
               )}
               <div className="flex items-center justify-between mb-2">
-                <span className="eyebrow text-gold-400">#{project.index} · {category}</span>
-                <span className="text-xs font-semibold text-gold-400 flex items-center gap-1">Click to expand <ArrowUpRight size={13} /></span>
+                <span className="text-xs font-medium text-gold-400">{category}</span>
+                <span className="text-xs font-medium text-gold-400 flex items-center gap-1">Detail <ArrowUpRight size={13} /></span>
               </div>
-              <h3 className="font-display font-semibold text-lg text-mist-100 group-hover:text-gold-400 mb-2 transition-colors">{project.title}</h3>
-              <p className="text-sm text-mist-400 mb-4 line-clamp-2 leading-relaxed">{description}</p>
-              <div className="flex flex-wrap gap-1.5">{project.stack.map((s) => <span key={s} className="eyebrow border border-white/10 rounded px-2 py-0.5 text-mist-300">{s}</span>)}</div>
+              <h3 className="font-display font-semibold text-xl text-mist-100 group-hover:text-gold-400 mb-2 transition-colors">{project.title}</h3>
+              <p className="text-sm text-mist-300 mb-4 line-clamp-2 leading-relaxed">{description}</p>
+              <div className="flex flex-wrap gap-1.5">{project.stack.map((s) => <span key={s} className="text-xs border border-white/12 rounded px-2 py-0.5 text-mist-100/90 bg-ink-950/40">{s}</span>)}</div>
             </button>
           );
         })}

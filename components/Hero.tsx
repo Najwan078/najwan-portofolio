@@ -173,24 +173,15 @@ export default function Hero() {
         <div className="w-px h-16 bg-white/15 mt-1" />
       </motion.div>
 
-      <div className="relative z-10 mx-auto max-w-6xl w-full px-6 md:px-10 flex flex-col md:flex-row items-center justify-between min-h-screen gap-6 md:gap-8 pt-24 md:pt-0">
+      <div className="relative z-10 mx-auto max-w-6xl w-full px-6 md:px-10 flex flex-col md:flex-row items-center justify-between min-h-screen gap-8 md:gap-12 pt-24 md:pt-0">
         {/* left column: text content */}
         <div className="w-full md:w-1/2 flex-shrink-0 order-2 md:order-1">
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={0}
-            className="eyebrow mb-5 text-gold-400"
-          >
-          </motion.p>
-
           <motion.h1
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={1}
-            className="font-display font-bold text-2xl sm:text-4xl lg:text-5xl leading-[1.1] tracking-tight text-mist-100"
+            custom={0}
+            className="font-display font-bold text-3xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight text-mist-100"
           >
             MUHAMMAD
             <br />
@@ -201,8 +192,8 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={2}
-            className="mt-4 eyebrow text-mist-300 text-lg sm:text-xl tracking-wide"
+            custom={1}
+            className="mt-4 font-body font-medium text-mist-300 text-base sm:text-lg tracking-wide"
           >
             <TypewriterRole roles={tr.roles} />
           </motion.p>
@@ -211,8 +202,8 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={3}
-            className="mt-5 max-w-lg text-mist-400 text-sm sm:text-lg leading-relaxed"
+            custom={2}
+            className="mt-5 max-w-lg text-mist-300/90 text-sm sm:text-base leading-relaxed"
           >
             {tr.desc}
           </motion.p>
@@ -221,8 +212,8 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={4}
-            className="mt-7 flex flex-wrap items-center gap-3"
+            custom={3}
+            className="mt-8 flex flex-wrap items-center gap-3"
           >
             <MagneticButton>
               <a
@@ -293,20 +284,20 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={5}
-            className="mt-8 flex items-center gap-6 border-t border-white/10 pt-5 w-full max-w-md"
+            custom={4}
+            className="mt-10 flex items-center gap-8 border-t border-white/10 pt-6 w-full max-w-md"
           >
-            <div className="flex flex-col items-center">
-              <p className="font-display font-bold text-xl sm:text-2xl text-mist-100"><CountUp to={4} /></p>
-              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">{tr.stats.projects}</p>
+            <div>
+              <p className="font-display font-bold text-2xl sm:text-3xl text-mist-100"><CountUp to={4} /></p>
+              <p className="text-xs text-mist-400 mt-1">{tr.stats.projects}</p>
             </div>
-            <div className="flex flex-col items-center">
-              <p className="font-display font-bold text-xl sm:text-2xl text-mist-100"><CountUp to={1} duration={0.8} /></p>
-              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">{tr.stats.freelance}</p>
+            <div>
+              <p className="font-display font-bold text-2xl sm:text-3xl text-mist-100"><CountUp to={1} duration={0.8} /></p>
+              <p className="text-xs text-mist-400 mt-1">{tr.stats.freelance}</p>
             </div>
-            <div className="flex flex-col items-center">
-              <p className="font-display font-bold text-xl sm:text-2xl text-mist-100"><CountUp to={4} /></p>
-              <p className="eyebrow text-mist-400 mt-1 text-[10px] sm:text-xs">{tr.stats.semester}</p>
+            <div>
+              <p className="font-display font-bold text-2xl sm:text-3xl text-mist-100"><CountUp to={4} /></p>
+              <p className="text-xs text-mist-400 mt-1">{tr.stats.semester}</p>
             </div>
           </motion.div>
         </div>
@@ -318,10 +309,10 @@ export default function Hero() {
           transition={{ duration: 1.0, delay: 0.2, ease: "easeOut" }}
           className="flex flex-col items-center justify-center flex-shrink-0 relative order-1 md:order-2 w-full md:w-[48%]"
         >
-          {/* Amber & Cobalt ambient glow behind 3D card */}
+          {/* Subtle ambient depth behind 3D card */}
           <div
-            className="absolute inset-0 rounded-full blur-[140px] pointer-events-none"
-            style={{ background: "radial-gradient(ellipse, rgba(200,136,30,0.22) 0%, rgba(45,79,160,0.12) 50%, transparent 70%)" }}
+            className="absolute inset-0 rounded-full blur-[120px] pointer-events-none opacity-60"
+            style={{ background: "radial-gradient(ellipse, rgba(200,136,30,0.14) 0%, rgba(45,79,160,0.08) 55%, transparent 72%)" }}
           />
 
           <InteractiveProfile3D
