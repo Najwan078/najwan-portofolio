@@ -85,6 +85,7 @@ export const projects: Project[] = [
     descriptionEn:
       "Web-based cloud gaming and cloud computing launcher/dashboard for accessing gaming sessions and remote compute environments from one unified interface.",
     stack: ["React", "TypeScript", "Vercel"],
+    image: "/projects/omniplay.jpg",
     liveUrl: "https://omniplay-app.vercel.app/login",
     status: "live",
   },
