@@ -61,10 +61,60 @@ export const t = {
         { school: 'Universitas Pamulang', program: 'S1 Teknik Informatika', period: '2025 – sekarang' },
         { school: 'SMAN 4 Kota Tangerang', program: 'SMA Jurusan IPS', period: '2018 – 2021' },
       ],
-      certificatesTitle: 'Sertifikat & Workshop',
-      certificates: [
-        { title: 'Seminar & Workshop Teknik Informatika', issuer: 'Universitas Pamulang' },
-        { title: 'PKKMB Universitas Pamulang', issuer: 'Orientasi Mahasiswa Baru' },
+      certificatesTitle: 'Sertifikat & Short Course',
+      certificateGroups: [
+        {
+          id: 'sertifikat',
+          label: 'Sertifikat',
+          items: [
+            {
+              label: 'Sertifikat 5 Juni 2025',
+              sublabel: 'Dokumen PDF',
+              href: '/sertifikat/Sertifikat%205%20Juni%202025.pdf',
+            },
+            {
+              label: 'Sertifikat 18 Desember 2025',
+              sublabel: 'Dokumen PDF',
+              href: '/sertifikat/Sertifikat%2018%20Desember%202025.pdf',
+            },
+            {
+              label: 'Sertifikat 11 Juni 2026',
+              sublabel: 'Dokumen PDF',
+              href: '/sertifikat/Sertifikat%2011%20Juni%202026.pdf',
+            },
+            {
+              label: 'Sertifikat 25 November 2026',
+              sublabel: 'Dokumen PDF',
+              href: '/sertifikat/Sertifikat%2025%20November%202026.pdf',
+            },
+            {
+              label: 'Dicoding — Pemrograman Web',
+              sublabel: 'Dokumen PDF',
+              href: '/sertifikat/Sertifikat%20Dicoding%20Pemrograman%20Web.pdf',
+            },
+            {
+              label: 'Dicoding — Introduction to Financial Literacy',
+              sublabel: 'Dokumen PDF',
+              href: '/sertifikat/Sertifikat%20Dicoding%20Introduction%20to%20Financial%20Literacy.pdf',
+            },
+          ],
+        },
+        {
+          id: 'short-course',
+          label: 'Short Course',
+          items: [
+            {
+              label: 'Short Course 12–16 Januari 2026',
+              sublabel: 'Dokumen PDF',
+              href: '/sertifikat/Short%20Course%2012-16%20Januari%202026.pdf',
+            },
+            {
+              label: 'Short Course 6–9 Juni 2026',
+              sublabel: 'Dokumen PDF',
+              href: '/sertifikat/Short%20Course%206-9%20Juni%202026.pdf',
+            },
+          ],
+        },
       ],
     },
     caseStudies: {
@@ -201,10 +251,60 @@ export const t = {
         { school: 'Universitas Pamulang', program: 'B.Sc. in Informatics Engineering', period: '2025 – present' },
         { school: 'SMAN 4 Kota Tangerang', program: 'High School (Social Sciences)', period: '2018 – 2021' },
       ],
-      certificatesTitle: 'Certificates & Workshops',
-      certificates: [
-        { title: 'Informatics Engineering Seminar & Workshop', issuer: 'Universitas Pamulang' },
-        { title: 'PKKMB Universitas Pamulang', issuer: 'New Student Orientation' },
+      certificatesTitle: 'Certificates & Short Courses',
+      certificateGroups: [
+        {
+          id: 'sertifikat',
+          label: 'Certificates',
+          items: [
+            {
+              label: 'Certificate — June 5, 2025',
+              sublabel: 'PDF Document',
+              href: '/sertifikat/Sertifikat%205%20Juni%202025.pdf',
+            },
+            {
+              label: 'Certificate — December 18, 2025',
+              sublabel: 'PDF Document',
+              href: '/sertifikat/Sertifikat%2018%20Desember%202025.pdf',
+            },
+            {
+              label: 'Certificate — June 11, 2026',
+              sublabel: 'PDF Document',
+              href: '/sertifikat/Sertifikat%2011%20Juni%202026.pdf',
+            },
+            {
+              label: 'Certificate — November 25, 2026',
+              sublabel: 'PDF Document',
+              href: '/sertifikat/Sertifikat%2025%20November%202026.pdf',
+            },
+            {
+              label: 'Dicoding — Web Programming',
+              sublabel: 'PDF Document',
+              href: '/sertifikat/Sertifikat%20Dicoding%20Pemrograman%20Web.pdf',
+            },
+            {
+              label: 'Dicoding — Introduction to Financial Literacy',
+              sublabel: 'PDF Document',
+              href: '/sertifikat/Sertifikat%20Dicoding%20Introduction%20to%20Financial%20Literacy.pdf',
+            },
+          ],
+        },
+        {
+          id: 'short-course',
+          label: 'Short Course',
+          items: [
+            {
+              label: 'Short Course — Jan 12–16, 2026',
+              sublabel: 'PDF Document',
+              href: '/sertifikat/Short%20Course%2012-16%20Januari%202026.pdf',
+            },
+            {
+              label: 'Short Course — June 6–9, 2026',
+              sublabel: 'PDF Document',
+              href: '/sertifikat/Short%20Course%206-9%20Juni%202026.pdf',
+            },
+          ],
+        },
       ],
     },
     caseStudies: {

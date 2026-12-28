@@ -1,7 +1,17 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Code2, Eye, Clock, TrendingUp, GraduationCap, Award } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Code2,
+  Eye,
+  Clock,
+  TrendingUp,
+  GraduationCap,
+  Award,
+  FileText,
+  ChevronDown,
+} from "lucide-react";
 import WordReveal from "./WordReveal";
 import ParticleBackground3D from "./ParticleBackground3D";
 import { useLanguage } from "@/context/LanguageContext";
@@ -12,9 +22,26 @@ const icons = [Code2, Eye, Clock, TrendingUp];
 export default function About() {
   const { lang } = useLanguage();
   const tr = t[lang].about;
+  const [openCertGroup, setOpenCertGroup] = useState<string | null>(null);
+  const certContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (
+        certContainerRef.current &&
+        !certContainerRef.current.contains(e.target as Node)
+      ) {
+        setOpenCertGroup(null);
+      }
+    }
+    if (openCertGroup) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [openCertGroup]);
 
   return (
-    <section id="about" className="relative py-24 sm:py-28 px-4 sm:px-6 md:px-10 overflow-hidden scroll-mt-16">
+    <section id="about" className="relative py-24 sm:py-28 px-4 sm:px-6 md:px-10 scroll-mt-16">
       <ParticleBackground3D variant="about" />
 
       <div className="relative mx-auto max-w-6xl">
@@ -118,24 +145,79 @@ export default function About() {
             </ul>
           </div>
 
-          <div className="card-surface rounded-2xl p-6">
+          <div ref={certContainerRef} className="card-surface rounded-2xl p-6 relative z-20">
             <div className="flex items-center gap-2.5 mb-4">
               <Award size={18} className="text-gold-400 shrink-0" />
               <h3 className="font-display font-semibold text-lg text-mist-100">
                 {tr.certificatesTitle}
               </h3>
             </div>
-            <ul className="space-y-4">
-              {tr.certificates.map((cert) => (
-                <li
-                  key={cert.title}
-                  className="border-t border-white/10 first:border-t-0 pt-3 first:pt-0"
-                >
-                  <p className="text-sm font-semibold text-mist-100">{cert.title}</p>
-                  <p className="text-xs text-mist-300 mt-0.5">{cert.issuer}</p>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-wrap items-center gap-3">
+              {tr.certificateGroups.map((group) => {
+                const isOpen = openCertGroup === group.id;
+                return (
+                  <div key={group.id} className="relative">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenCertGroup((prev) =>
+                          prev === group.id ? null : group.id
+                        )
+                      }
+                      aria-expanded={isOpen}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-mist-100 hover:border-gold-400/60 hover:text-gold-400 transition-colors cursor-pointer"
+                    >
+                      <FileText size={15} />
+                      {group.label}
+                      <ChevronDown
+                        size={13}
+                        className={`transition-transform duration-200 ${
+                          isOpen ? "rotate-180" : "rotate-0"
+                        }`}
+                      />
+                    </button>
+
+                    <AnimatePresence>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -8, scale: 0.97 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -8, scale: 0.97 }}
+                          transition={{ duration: 0.18, ease: "easeOut" }}
+                          className="absolute left-0 top-full mt-2 z-50 min-w-[260px] rounded-2xl border border-white/10 bg-ink-800 shadow-glow overflow-hidden"
+                        >
+                          {group.items.map((item) => (
+                            <a
+                              key={item.href}
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => setOpenCertGroup(null)}
+                              className="flex items-center gap-3 px-4 py-3 text-sm text-mist-100 hover:bg-white/5 hover:text-gold-400 transition-colors group/item"
+                            >
+                              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-white/5 group-hover/item:bg-gold-500/10 transition-colors">
+                                <FileText
+                                  size={14}
+                                  className="text-mist-400 group-hover/item:text-gold-400 transition-colors"
+                                />
+                              </span>
+                              <span className="flex flex-col">
+                                <span className="font-medium leading-tight">
+                                  {item.label}
+                                </span>
+                                <span className="text-[11px] text-mist-400 leading-tight mt-0.5">
+                                  {item.sublabel}
+                                </span>
+                              </span>
+                            </a>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </motion.div>
       </div>
