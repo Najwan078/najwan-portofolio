@@ -74,6 +74,20 @@ export const projects: Project[] = [
     liveUrl: "https://masjid-annadzom.vercel.app",
     status: "live",
   },
+  {
+    id: "omniplay",
+    index: "05",
+    category: "cloud computing",
+    categoryEn: "cloud computing",
+    title: "OmniPlay — Cloud Gaming & Computing Launcher",
+    description:
+      "Launcher dan dashboard cloud gaming & cloud computing berbasis web untuk akses sesi permainan serta lingkungan komputasi jarak jauh dari satu antarmuka terpusat.",
+    descriptionEn:
+      "Web-based cloud gaming and cloud computing launcher/dashboard for accessing gaming sessions and remote compute environments from one unified interface.",
+    stack: ["React", "TypeScript", "Vercel"],
+    liveUrl: "https://omniplay-app.vercel.app/login",
+    status: "live",
+  },
 ];
 
 export type SkillGroup = {
@@ -141,7 +155,7 @@ export const contact = {
 };
 
 export const status = {
-  semester: 4,
+  semester: 5,
   focus: "Struktur data, teori graf & sistem backend",
   available: true,
 };

@@ -18,7 +18,6 @@ export default function Navbar() {
     { href: "#about",    label: tr.about },
     { href: "#projects", label: tr.projects },
     { href: "#skills",   label: tr.skills },
-    { href: "#services", label: tr.services },
     { href: "#contact",  label: tr.contact },
   ];
 

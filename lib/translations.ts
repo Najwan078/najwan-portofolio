@@ -29,7 +29,7 @@ export const t = {
           { text: 'Muhammad Najwan Pratomo', h: true },
           { text: ', mahasiswa ', h: false },
           { text: 'Teknik Informatika di Universitas Pamulang', h: true },
-          { text: ', semester 4, dengan fokus pada pengembangan web dan pemrograman berbasis data. Saya memiliki ketertarikan yang kuat pada teknologi, terutama dalam membangun aplikasi web yang efisien dan user-friendly.', h: false },
+          { text: ', semester 5, dengan fokus pada pengembangan web dan pemrograman berbasis data. Saya memiliki ketertarikan yang kuat pada teknologi, terutama dalam membangun aplikasi web yang efisien dan user-friendly.', h: false },
         ],
         [
           { text: 'Sebelum masuk dunia teknologi, saya bekerja di bidang ', h: false },
@@ -43,7 +43,7 @@ export const t = {
         ],
       ] as BioSegment[][],
       facts: [
-        { label: 'semester 4', value: 'Universitas Pamulang' },
+        { label: 'semester 5', value: 'Universitas Pamulang' },
         { label: 'background', value: 'F&B ke Tech' },
         { label: 'status', value: 'Freelance' },
       ],
@@ -58,8 +58,8 @@ export const t = {
     },
     caseStudies: {
       heading: 'Studi Kasus',
-      desc: 'Dua project mandiri ini dibangun sebagai simulasi kebutuhan bisnis dan komunitas nyata, bukan sekadar demo template.',
-      tag: 'project mandiri',
+      desc: 'Empat studi kasus ini dibangun sebagai simulasi kebutuhan bisnis, komunitas, akademik, dan cloud computing nyata, bukan sekadar demo template.',
+      tag: 'studi kasus',
       labels: { problem: 'masalah', solution: 'solusi', outcome: 'hasil' },
       cta: 'Lihat Live Demo',
       cases: [
@@ -76,6 +76,20 @@ export const t = {
           solution: "Saya bangun sistem digital dengan jadwal sholat & Jumat otomatis, informasi hari raya, dan fitur baca Al-Qur'an online, semua bisa diakses dari HP kapan saja.",
           outcome: 'Project ini jadi contoh sistem full-stack (Django + CSS) yang siap dipakai masjid atau organisasi mana pun yang butuh solusi serupa.',
           liveUrl: 'https://masjid-annadzom.vercel.app',
+        },
+        {
+          title: 'OmniPlay: Cloud Gaming & Computing Launcher',
+          problem: 'Pengguna yang membutuhkan akses cepat ke sesi cloud gaming maupun lingkungan cloud computing sering harus berpindah-pindah antar beberapa tools terpisah tanpa satu dashboard terpusat.',
+          solution: 'Saya merancang launcher dan dashboard berbasis web dengan React, TypeScript, dan Vercel yang menyatukan alur autentikasi, navigasi layanan, dan status akses dalam satu antarmuka.',
+          outcome: 'Menjadi prototipe antarmuka cloud launcher yang siap dikembangkan lebih lanjut dengan integrasi orkestrasi sesi jarak jauh.',
+          liveUrl: 'https://omniplay-app.vercel.app/login',
+        },
+        {
+          title: 'TechNova University: Sistem Manajemen Mahasiswa',
+          problem: 'Pengelolaan data mahasiswa, jadwal akademik, dan monitoring performa sering tersebar di banyak spreadsheet sehingga menyulitkan staf maupun mahasiswa mencari informasi secara cepat.',
+          solution: 'Saya membangun sistem manajemen mahasiswa full-stack (React, TypeScript, Flask, Python) lengkap dengan dashboard analitik Recharts, kalender akademik, chatbot AI, dan visualisasi algoritma sorting/searching.',
+          outcome: 'Memudahkan pemantauan data akademik secara terpusat sekaligus memperlihatkan integrasi frontend interaktif dengan backend Python.',
+          liveUrl: 'https://project-tech-nova-web-bnn4.vercel.app',
         },
       ],
     },
@@ -144,7 +158,7 @@ export const t = {
           { text: 'Muhammad Najwan Pratomo', h: true },
           { text: ', an Informatics Engineering student at ', h: false },
           { text: 'Universitas Pamulang', h: true },
-          { text: ', 4th semester, with a focus on web development and data-driven programming. I have a strong passion for technology, particularly in building efficient and user-friendly web applications.', h: false },
+          { text: ', 5th semester, with a focus on web development and data-driven programming. I have a strong passion for technology, particularly in building efficient and user-friendly web applications.', h: false },
         ],
         [
           { text: 'Before entering the tech world, I worked in the ', h: false },
@@ -158,7 +172,7 @@ export const t = {
         ],
       ] as BioSegment[][],
       facts: [
-        { label: 'semester 4', value: 'Universitas Pamulang' },
+        { label: 'semester 5', value: 'Universitas Pamulang' },
         { label: 'background', value: 'F&B to Tech' },
         { label: 'status', value: 'Freelance' },
       ],
@@ -173,8 +187,8 @@ export const t = {
     },
     caseStudies: {
       heading: 'Case Studies',
-      desc: 'These two self-initiated projects were built to simulate real business and community needs, not just template demos.',
-      tag: 'self-initiated',
+      desc: 'These four case studies were built to simulate real business, community, academic, and cloud computing needs, not just template demos.',
+      tag: 'case study',
       labels: { problem: 'problem', solution: 'solution', outcome: 'outcome' },
       cta: 'View Live Demo',
       cases: [
@@ -191,6 +205,20 @@ export const t = {
           solution: "I built a digital system with automatic prayer & Friday schedules, holiday information, and online Quran reading, all accessible from a smartphone anytime.",
           outcome: 'This project demonstrates a full-stack system (Django + CSS) ready to be used by any mosque or organization needing a similar solution.',
           liveUrl: 'https://masjid-annadzom.vercel.app',
+        },
+        {
+          title: 'OmniPlay: Cloud Gaming & Computing Launcher',
+          problem: 'Users who need quick access to cloud gaming sessions and cloud computing environments often switch between separate tools with no unified dashboard.',
+          solution: 'I designed a web-based launcher and dashboard using React, TypeScript, and Vercel that unifies authentication flow, service navigation, and access status in one interface.',
+          outcome: 'Serves as a working cloud launcher interface ready for further integration with remote session orchestration.',
+          liveUrl: 'https://omniplay-app.vercel.app/login',
+        },
+        {
+          title: 'TechNova University: Student Management System',
+          problem: 'Student records, academic schedules, and performance tracking are often scattered across spreadsheets, making it hard for staff and students to find information quickly.',
+          solution: 'I built a full-stack student management system (React, TypeScript, Flask, Python) with a Recharts analytics dashboard, academic calendar, AI chatbot, and real-time sorting/searching algorithm visualizations.',
+          outcome: 'Centralizes academic monitoring and demonstrates integrating an interactive React frontend with a Python backend.',
+          liveUrl: 'https://project-tech-nova-web-bnn4.vercel.app',
         },
       ],
     },

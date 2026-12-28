@@ -147,12 +147,12 @@ export default function Hero() {
     <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden" style={{ background: "#080D18" }}>
       <ParticleBackground3D variant="hero" />
 
-      {/* vertical social icons, animate in from the left */}
+      {/* vertical social icons: visible only on wide viewports with safe clearance */}
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6, delay: 0.9, ease: "easeOut" }}
-        className="hidden lg:flex flex-col items-center gap-4 absolute left-8 top-1/2 -translate-y-1/2 z-30 pointer-events-auto"
+        className="hidden xl:flex flex-col items-center gap-4 absolute left-6 top-1/2 -translate-y-1/2 z-30 pointer-events-auto"
       >
         {socialLinks.map((s, i) => (
           <motion.a
@@ -173,7 +173,7 @@ export default function Hero() {
         <div className="w-px h-16 bg-white/15 mt-1" />
       </motion.div>
 
-      <div className="relative z-10 mx-auto max-w-6xl w-full px-6 md:px-10 flex flex-col md:flex-row items-center justify-between min-h-screen gap-8 md:gap-12 pt-24 md:pt-0">
+      <div className="relative z-10 mx-auto max-w-6xl w-full px-6 md:px-10 xl:pl-20 flex flex-col md:flex-row items-center justify-between min-h-screen gap-8 md:gap-12 pt-24 md:pt-0">
         {/* left column: text content */}
         <div className="w-full md:w-1/2 flex-shrink-0 order-2 md:order-1">
           <motion.h1
@@ -288,7 +288,7 @@ export default function Hero() {
             className="mt-10 flex items-center gap-8 border-t border-white/10 pt-6 w-full max-w-md"
           >
             <div>
-              <p className="font-display font-bold text-2xl sm:text-3xl text-mist-100"><CountUp to={4} /></p>
+              <p className="font-display font-bold text-2xl sm:text-3xl text-mist-100"><CountUp to={5} /></p>
               <p className="text-xs text-mist-400 mt-1">{tr.stats.projects}</p>
             </div>
             <div>
@@ -296,7 +296,7 @@ export default function Hero() {
               <p className="text-xs text-mist-400 mt-1">{tr.stats.freelance}</p>
             </div>
             <div>
-              <p className="font-display font-bold text-2xl sm:text-3xl text-mist-100"><CountUp to={4} /></p>
+              <p className="font-display font-bold text-2xl sm:text-3xl text-mist-100"><CountUp to={5} /></p>
               <p className="text-xs text-mist-400 mt-1">{tr.stats.semester}</p>
             </div>
           </motion.div>
