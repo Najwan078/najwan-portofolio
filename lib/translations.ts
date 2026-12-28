@@ -93,6 +93,11 @@ export const t = {
               href: '/sertifikat/Sertifikat%20Dicoding%20Pemrograman%20Web.pdf',
             },
             {
+              label: 'Dicoding — Pemrograman Java',
+              sublabel: 'Dokumen PDF',
+              href: '/sertifikat/Sertifikat%20Dicoding%20Pemrograman%20Java.pdf',
+            },
+            {
               label: 'Dicoding — Introduction to Financial Literacy',
               sublabel: 'Dokumen PDF',
               href: '/sertifikat/Sertifikat%20Dicoding%20Introduction%20to%20Financial%20Literacy.pdf',
@@ -281,6 +286,11 @@ export const t = {
               label: 'Dicoding — Web Programming',
               sublabel: 'PDF Document',
               href: '/sertifikat/Sertifikat%20Dicoding%20Pemrograman%20Web.pdf',
+            },
+            {
+              label: 'Dicoding — Java Programming',
+              sublabel: 'PDF Document',
+              href: '/sertifikat/Sertifikat%20Dicoding%20Pemrograman%20Java.pdf',
             },
             {
               label: 'Dicoding — Introduction to Financial Literacy',

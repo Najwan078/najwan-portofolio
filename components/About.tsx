@@ -155,6 +155,7 @@ export default function About() {
             <div className="flex flex-wrap items-center gap-3">
               {tr.certificateGroups.map((group) => {
                 const isOpen = openCertGroup === group.id;
+                const useTwoCols = group.items.length > 4;
                 return (
                   <div key={group.id} className="relative">
                     <button
@@ -168,7 +169,10 @@ export default function About() {
                       className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-mist-100 hover:border-gold-400/60 hover:text-gold-400 transition-colors cursor-pointer"
                     >
                       <FileText size={15} />
-                      {group.label}
+                      <span>{group.label}</span>
+                      <span className="text-xs text-mist-400 tabular-nums">
+                        ({group.items.length})
+                      </span>
                       <ChevronDown
                         size={13}
                         className={`transition-transform duration-200 ${
@@ -184,7 +188,11 @@ export default function About() {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: -8, scale: 0.97 }}
                           transition={{ duration: 0.18, ease: "easeOut" }}
-                          className="absolute left-0 top-full mt-2 z-50 min-w-[260px] rounded-2xl border border-white/10 bg-ink-800 shadow-glow overflow-hidden"
+                          className={`absolute left-0 top-full mt-2 z-50 rounded-2xl border border-white/10 bg-ink-800 shadow-glow max-h-72 overflow-y-auto overscroll-contain ${
+                            useTwoCols
+                              ? "w-[calc(100vw-3rem)] max-w-[280px] sm:max-w-none sm:w-[460px] sm:left-auto sm:right-0 grid grid-cols-1 sm:grid-cols-2"
+                              : "min-w-[260px]"
+                          }`}
                         >
                           {group.items.map((item) => (
                             <a
@@ -193,7 +201,7 @@ export default function About() {
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={() => setOpenCertGroup(null)}
-                              className="flex items-center gap-3 px-4 py-3 text-sm text-mist-100 hover:bg-white/5 hover:text-gold-400 transition-colors group/item"
+                              className="flex items-center gap-3 px-4 py-3 text-sm text-mist-100 hover:bg-white/5 hover:text-gold-400 transition-colors group/item border-b border-white/5 last:border-b-0"
                             >
                               <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-white/5 group-hover/item:bg-gold-500/10 transition-colors">
                                 <FileText
@@ -201,7 +209,7 @@ export default function About() {
                                   className="text-mist-400 group-hover/item:text-gold-400 transition-colors"
                                 />
                               </span>
-                              <span className="flex flex-col">
+                              <span className="flex flex-col min-w-0">
                                 <span className="font-medium leading-tight">
                                   {item.label}
                                 </span>

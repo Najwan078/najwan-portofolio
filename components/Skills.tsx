@@ -15,6 +15,7 @@ import {
   SiVercel,
   SiMysql,
 } from "react-icons/si";
+import { FaJava } from "react-icons/fa";
 import gsap from "gsap";
 import { useLanguage } from "@/context/LanguageContext";
 import { t } from "@/lib/translations";
@@ -61,6 +62,8 @@ const techStack = [
   { name: "HTML", Icon: SiHtml5, key: "html" },
   // Ikon memakai SiMysql agar selaras dengan kartu lain (mudah diganti dengan <img src="/icons/mysql.webp" /> bila diinginkan)
   { name: "MySQL", Icon: SiMysql, key: "mysql" },
+  // Ikon memakai FaJava agar selaras dengan kartu lain (mudah diganti dengan <img src="/icons/java.png" /> bila diinginkan)
+  { name: "Java", Icon: FaJava, key: "java" },
 ];
 
 const pairs = techStack.reduce<(typeof techStack)[]>((acc, item, i) => {
