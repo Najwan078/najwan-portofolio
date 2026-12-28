@@ -14,7 +14,7 @@ export default function About() {
   const tr = t[lang].about;
 
   return (
-    <section id="about" className="relative py-28 px-6 md:px-10 overflow-hidden">
+    <section id="about" className="relative py-24 sm:py-28 px-4 sm:px-6 md:px-10 overflow-hidden scroll-mt-16">
       <ParticleBackground3D variant="about" />
 
       <div className="relative mx-auto max-w-6xl">

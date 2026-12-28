@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -52,7 +52,7 @@ export default function Contact() {
   );
 
   return (
-    <section id="contact" className="relative py-28 px-6 md:px-10 overflow-hidden">
+    <section id="contact" className="relative py-24 sm:py-28 px-4 sm:px-6 md:px-10 overflow-hidden scroll-mt-16">
       <ParticleBackground3D variant="contact" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
@@ -144,9 +144,11 @@ export default function Contact() {
 
               <div className="mt-5 flex flex-col sm:flex-row gap-3">
                 <button
+                  type="button"
                   onClick={handleSendEmail}
                   disabled={status === "loading"}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-ink-950 hover:bg-gold-400 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                  aria-busy={status === "loading"}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-ink-950 hover:bg-gold-400 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {status === "loading" ? (
                     <><Loader2 size={16} className="animate-spin" />{tr.sending}</>
@@ -159,7 +161,7 @@ export default function Contact() {
                   href={`https://wa.me/${contact.whatsapp}?text=${waMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-mist-100 hover:border-emerald-400/60 hover:text-emerald-400 transition-colors cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-mist-100 hover:border-emerald-400/60 hover:text-emerald-400 transition-colors cursor-pointer"
                 >
                   <MessageCircle size={16} /> {tr.whatsapp}
                 </a>
@@ -169,7 +171,7 @@ export default function Contact() {
         </motion.div>
 
         {/* Social Links with ample 44x44px touch target, glass border and gold hover */}
-        <div className="mt-8 flex items-center justify-center gap-4 relative z-20">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 relative z-20">
           <a
             href={contact.linkedin}
             target="_blank"

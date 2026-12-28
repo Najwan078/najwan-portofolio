@@ -11,11 +11,13 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background-color: #080D18;
   color: #EDEDF4;
+  overflow-x: clip;
 }
 
 p {

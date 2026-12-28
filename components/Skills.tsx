@@ -13,6 +13,7 @@ import {
   SiHtml5,
   SiGithub,
   SiVercel,
+  SiMysql,
 } from "react-icons/si";
 import gsap from "gsap";
 import { useLanguage } from "@/context/LanguageContext";
@@ -58,6 +59,8 @@ const techStack = [
   { name: "Canva", Icon: SiCanva, key: "canva" },
   { name: "Django", Icon: SiDjango, key: "django" },
   { name: "HTML", Icon: SiHtml5, key: "html" },
+  // Ikon memakai SiMysql agar selaras dengan kartu lain (mudah diganti dengan <img src="/icons/mysql.webp" /> bila diinginkan)
+  { name: "MySQL", Icon: SiMysql, key: "mysql" },
 ];
 
 const pairs = techStack.reduce<(typeof techStack)[]>((acc, item, i) => {

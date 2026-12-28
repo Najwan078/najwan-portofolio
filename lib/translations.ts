@@ -7,6 +7,7 @@ export const t = {
     nav: {
       about: 'Tentang',
       projects: 'Projects',
+      caseStudies: 'Studi Kasus',
       skills: 'Skills',
       services: 'Layanan',
       contact: 'Kontak',
@@ -136,6 +137,7 @@ export const t = {
     nav: {
       about: 'About',
       projects: 'Projects',
+      caseStudies: 'Case Studies',
       skills: 'Skills',
       services: 'Services',
       contact: 'Contact',

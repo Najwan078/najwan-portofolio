@@ -15,10 +15,11 @@ export default function Navbar() {
   const tr = t[lang].nav;
 
   const links = [
-    { href: "#about",    label: tr.about },
-    { href: "#projects", label: tr.projects },
-    { href: "#skills",   label: tr.skills },
-    { href: "#contact",  label: tr.contact },
+    { href: "#about",        label: tr.about },
+    { href: "#projects",     label: tr.projects },
+    { href: "#case-studies", label: tr.caseStudies },
+    { href: "#skills",       label: tr.skills },
+    { href: "#contact",      label: tr.contact },
   ];
 
   useEffect(() => {
@@ -43,17 +44,17 @@ export default function Navbar() {
         scrolled || menuOpen ? "glass-strong" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto max-w-6xl px-6 md:px-10 h-16 flex items-center justify-between">
-        <a href="#" className="font-display font-bold text-lg text-mist-100 tracking-tight">
+      <nav className="mx-auto max-w-6xl px-4 sm:px-6 md:px-10 h-16 flex items-center justify-between gap-4">
+        <a href="#" className="font-display font-bold text-lg text-mist-100 tracking-tight shrink-0">
           NP
         </a>
 
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-5 xl:gap-8">
           {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="nav-underline text-sm font-medium text-mist-300 hover:text-gold-400 transition-colors"
+                className="nav-underline text-sm font-medium text-mist-300 hover:text-gold-400 transition-colors whitespace-nowrap"
               >
                 {link.label}
               </a>
@@ -61,12 +62,12 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           {/* Language toggle */}
           <button
             onClick={toggleLang}
             aria-label="Toggle language"
-            className="flex items-center gap-1 rounded-full border border-white/15 px-3 py-1.5 text-[11px] font-mono tracking-widest hover:border-gold-400/40 transition-colors"
+            className="flex items-center gap-1 rounded-full border border-white/15 px-3 py-1.5 text-[11px] font-mono tracking-widest hover:border-gold-400/40 transition-colors whitespace-nowrap"
           >
             <motion.span
               key={lang + "-id"}
@@ -90,17 +91,17 @@ export default function Navbar() {
               href={`https://wa.me/${contact.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-5 py-2 text-sm font-semibold text-ink-950 hover:bg-gold-400 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-5 py-2 text-sm font-semibold text-ink-950 hover:bg-gold-400 transition-colors whitespace-nowrap"
             >
               LET&apos;S TALK <ArrowRight size={15} />
             </a>
           </MagneticButton>
         </div>
 
-        {/* mobile menu toggle */}
+        {/* mobile/tablet menu toggle (< 1024px) */}
         <button
           onClick={() => setMenuOpen((v) => !v)}
-          className="md:hidden text-mist-100 p-2 -mr-2"
+          className="lg:hidden text-mist-100 p-2 -mr-2 shrink-0"
           aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
           aria-expanded={menuOpen}
         >
@@ -108,7 +109,7 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* mobile menu panel */}
+      {/* mobile/tablet menu panel (< 1024px) */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -116,9 +117,9 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="md:hidden overflow-hidden glass-strong border-t border-white/10"
+            className="lg:hidden overflow-hidden glass-strong border-t border-white/10"
           >
-            <ul className="flex flex-col px-6 py-4 gap-1">
+            <ul className="flex flex-col px-4 sm:px-6 py-4 gap-1">
               {links.map((link) => (
                 <li key={link.href}>
                   <a
@@ -131,7 +132,7 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-            <div className="px-6 pb-5 flex items-center gap-3">
+            <div className="px-4 sm:px-6 pb-5 flex flex-wrap items-center gap-3">
               {/* mobile language toggle */}
               <button
                 onClick={toggleLang}

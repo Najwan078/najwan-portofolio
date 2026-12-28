@@ -19,7 +19,7 @@ export default function CaseStudies() {
   ];
 
   return (
-    <section className="relative py-28 px-6 md:px-10 overflow-hidden">
+    <section id="case-studies" className="relative py-24 sm:py-28 px-4 sm:px-6 md:px-10 overflow-hidden scroll-mt-16">
       <ParticleBackground3D variant="casestudies" />
       <div className="mx-auto max-w-6xl">
         <div className="max-w-2xl mb-12">
@@ -29,7 +29,7 @@ export default function CaseStudies() {
           <p className="mt-4 text-mist-300 leading-relaxed">{tr.desc}</p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {tr.cases.map((c, i) => (
             <motion.article
               key={c.title}

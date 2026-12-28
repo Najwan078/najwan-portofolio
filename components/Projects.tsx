@@ -49,7 +49,7 @@ export default function Projects() {
       <ParticleBackground3D variant="projects" />
 
       {/* Section Header */}
-      <div ref={headingRef} className="px-6 md:px-10 mx-auto max-w-6xl mb-8 text-center sm:text-left">
+      <div ref={headingRef} className="px-4 sm:px-6 md:px-10 mx-auto max-w-6xl mb-8 text-center sm:text-left">
         <h2 className="font-display font-bold text-3xl sm:text-4xl text-mist-100 max-w-2xl">
           {tr.heading}
         </h2>
