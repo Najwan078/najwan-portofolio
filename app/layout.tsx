@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
+import OfflineBanner from "@/components/OfflineBanner";
 import "./globals.css";
 
 const display = Playfair_Display({
@@ -52,6 +53,7 @@ export default function RootLayout({
     <html lang="id" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body className="font-body bg-ink-950 text-mist-100 antialiased">
         {children}
+        <OfflineBanner />
         <Analytics />
       </body>
     </html>

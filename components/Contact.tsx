@@ -11,7 +11,7 @@ import ParticleBackground3D from "./ParticleBackground3D";
 type Status = "idle" | "loading" | "success" | "error";
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const { lang } = useLanguage();
@@ -40,7 +40,7 @@ export default function Contact() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || tr.errors.server);
       setStatus("success");
-      setForm({ name: "", email: "", message: "" });
+      setForm({ name: "", email: "", message: "", website: "" });
     } catch (err: unknown) {
       setErrorMsg(err instanceof Error ? err.message : tr.errors.generic);
       setStatus("error");
@@ -96,6 +96,19 @@ export default function Contact() {
 
           {status !== "success" && (
             <>
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.website}
+                  onChange={(e) => setForm({ ...form, website: e.target.value })}
+                />
+              </div>
+
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <input
