@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Eye, Clock, TrendingUp } from "lucide-react";
+import { Code2, Eye, Clock, TrendingUp, GraduationCap, Award } from "lucide-react";
 import WordReveal from "./WordReveal";
 import ParticleBackground3D from "./ParticleBackground3D";
 import { useLanguage } from "@/context/LanguageContext";
@@ -86,6 +86,58 @@ export default function About() {
             </div>
           </motion.div>
         </div>
+
+        {/* Compact Education & Certificates summary */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.45, delay: 0.08 }}
+          className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"
+        >
+          <div className="card-surface rounded-2xl p-6">
+            <div className="flex items-center gap-2.5 mb-4">
+              <GraduationCap size={18} className="text-gold-400 shrink-0" />
+              <h3 className="font-display font-semibold text-lg text-mist-100">
+                {tr.educationTitle}
+              </h3>
+            </div>
+            <ul className="space-y-4">
+              {tr.education.map((edu) => (
+                <li
+                  key={edu.school}
+                  className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-t border-white/10 first:border-t-0 pt-3 first:pt-0"
+                >
+                  <div>
+                    <p className="text-sm font-semibold text-mist-100">{edu.school}</p>
+                    <p className="text-xs text-mist-300 mt-0.5">{edu.program}</p>
+                  </div>
+                  <span className="text-xs text-mist-400 shrink-0">{edu.period}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="card-surface rounded-2xl p-6">
+            <div className="flex items-center gap-2.5 mb-4">
+              <Award size={18} className="text-gold-400 shrink-0" />
+              <h3 className="font-display font-semibold text-lg text-mist-100">
+                {tr.certificatesTitle}
+              </h3>
+            </div>
+            <ul className="space-y-4">
+              {tr.certificates.map((cert) => (
+                <li
+                  key={cert.title}
+                  className="border-t border-white/10 first:border-t-0 pt-3 first:pt-0"
+                >
+                  <p className="text-sm font-semibold text-mist-100">{cert.title}</p>
+                  <p className="text-xs text-mist-300 mt-0.5">{cert.issuer}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

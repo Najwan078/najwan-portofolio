@@ -7,6 +7,8 @@ export type Project = {
   description: string;
   descriptionEn?: string;
   stack: string[];
+  architecture?: string;
+  architectureEn?: string;
   image?: string;
   liveUrl?: string;
   codeUrl?: string;
@@ -25,8 +27,11 @@ export const projects: Project[] = [
     descriptionEn:
       "Full-stack student management system with analytics dashboard, academic calendar, and AI chatbot. Cyberpunk/glassmorphism theme, complete with real-time sorting & searching algorithm visualization.",
     stack: ["React", "TypeScript", "Flask", "Python", "Recharts"],
+    architecture: "Frontend React + TypeScript ↔ Backend Flask Python (REST API)",
+    architectureEn: "React + TypeScript frontend ↔ Flask Python backend (REST API)",
     image: "/projects/technova.png",
     liveUrl: "https://project-tech-nova-web-bnn4.vercel.app",
+    codeUrl: "https://github.com/Najwan078",
     status: "live",
   },
   {
@@ -40,8 +45,11 @@ export const projects: Project[] = [
     descriptionEn:
       "Mini Kanban board for task management with drag-and-drop between columns, instant add/edit/delete tasks, built with reusable React components.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    architecture: "SPA Next.js + React TypeScript dengan state lokal interaktif",
+    architectureEn: "Next.js + React TypeScript SPA with interactive client state",
     image: "/projects/organize-it.png",
     liveUrl: "https://organize-it-kappa.vercel.app",
+    codeUrl: "https://github.com/Najwan078",
     status: "live",
   },
   {
@@ -55,8 +63,11 @@ export const projects: Project[] = [
     descriptionEn:
       "Premium coffee shop website: storytelling landing page, interactive menu with category filters, shopping cart, farm-to-cup gallery, and order form.",
     stack: ["HTML", "CSS", "JavaScript"],
+    architecture: "Frontend statis HTML + CSS + Vanilla JavaScript (multi-section)",
+    architectureEn: "Static HTML + CSS + Vanilla JavaScript frontend (multi-section)",
     image: "/projects/brewcraft.png",
     liveUrl: "https://brewcraft-coffe.netlify.app",
+    codeUrl: "https://github.com/Najwan078",
     status: "live",
   },
   {
@@ -70,8 +81,11 @@ export const projects: Project[] = [
     descriptionEn:
       "Integrated mosque digital platform with automatic prayer & Friday schedules, holiday information, online Quran reading, and mosque organization management in one system.",
     stack: ["Django", "Tailwind CSS", "HTML"],
+    architecture: "Monolith Django (Python) + template Tailwind CSS + jadwal otomatis",
+    architectureEn: "Django (Python) monolith + Tailwind CSS templates + automated schedules",
     image: "/projects/annadzom.png",
     liveUrl: "https://masjid-annadzom.vercel.app",
+    codeUrl: "https://github.com/Najwan078",
     status: "live",
   },
   {
@@ -85,8 +99,11 @@ export const projects: Project[] = [
     descriptionEn:
       "Web-based cloud gaming and cloud computing launcher/dashboard for accessing gaming sessions and remote compute environments from one unified interface.",
     stack: ["React", "TypeScript", "Vercel"],
+    architecture: "Frontend launcher React + TypeScript di-deploy pada Vercel",
+    architectureEn: "React + TypeScript launcher frontend deployed on Vercel",
     image: "/projects/omniplay.jpg",
     liveUrl: "https://omniplay-app.vercel.app/login",
+    codeUrl: "https://github.com/Najwan078",
     status: "live",
   },
 ];

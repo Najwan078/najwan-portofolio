@@ -44,6 +44,8 @@ function ProjectDetailModal({
   const cardRef = useRef<HTMLDivElement>(null);
   const category = lang === "en" && project.categoryEn ? project.categoryEn : project.category;
   const description = lang === "en" && project.descriptionEn ? project.descriptionEn : project.description;
+  const architecture = lang === "en" && project.architectureEn ? project.architectureEn : project.architecture;
+  const repoUrl = project.codeUrl || "https://github.com/Najwan078";
 
   useEffect(() => {
     const backdrop = backdropRef.current;
@@ -123,7 +125,15 @@ function ProjectDetailModal({
             )}
           </div>
           <h2 className="font-display font-bold text-xl sm:text-2xl text-mist-100 leading-snug mb-3">{project.title}</h2>
-          <p className="text-sm text-mist-300 leading-relaxed mb-5">{description}</p>
+          <p className="text-sm text-mist-300 leading-relaxed mb-4">{description}</p>
+          {architecture && (
+            <div className="mb-5 rounded-xl border border-white/10 bg-ink-950/50 px-3.5 py-2.5">
+              <p className="text-[11px] font-medium text-gold-400 mb-0.5">
+                {lang === "en" ? "Architecture" : "Arsitektur"}
+              </p>
+              <p className="text-xs text-mist-200 leading-relaxed">{architecture}</p>
+            </div>
+          )}
           <div className="mb-6">
             <p className="text-xs font-medium text-mist-400 mb-2">Stack</p>
             <div className="flex flex-wrap gap-1.5">
@@ -132,7 +142,7 @@ function ProjectDetailModal({
               ))}
             </div>
           </div>
-          <div className="flex items-center gap-3 pt-4 border-t border-white/8">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-4 border-t border-white/8">
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
@@ -142,14 +152,12 @@ function ProjectDetailModal({
                 <ExternalLink size={14} />Live Demo
               </a>
             )}
-            {project.codeUrl && (
-              <a href={project.codeUrl} target="_blank" rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm text-mist-200 border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-200"
-              >
-                <Github size={14} />Code
-              </a>
-            )}
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm text-mist-100 border border-white/15 bg-white/5 hover:bg-white/10 hover:border-gold-400/50 transition-all duration-200"
+            >
+              <Github size={14} />GitHub Repo
+            </a>
           </div>
         </div>
       </div>
@@ -177,6 +185,8 @@ function WheelCard({
   const zIndex = Math.round(((cosAngle + 1) / 2) * 200);
   const category = lang === "en" && project.categoryEn ? project.categoryEn : project.category;
   const description = lang === "en" && project.descriptionEn ? project.descriptionEn : project.description;
+  const architecture = lang === "en" && project.architectureEn ? project.architectureEn : project.architecture;
+  const repoUrl = project.codeUrl || "https://github.com/Najwan078";
 
   return (
     <group position={[x, 0, z]}>

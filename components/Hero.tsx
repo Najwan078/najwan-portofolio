@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, useScroll, useTransform, useSpring, useInView } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
 import { Linkedin, Instagram, Github, FileText, ChevronDown, Globe } from "lucide-react";
 import { contact } from "@/lib/data";
 import { t } from "@/lib/translations";
@@ -96,31 +96,6 @@ const cvOptions = [
     icon: Globe,
   },
 ];
-
-// CountUp: animates a number from 0 to target when it enters the viewport
-function CountUp({ to, duration = 1.4 }: { to: number; duration?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    let start = 0;
-    const step = to / (duration * 60);
-    const timer = setInterval(() => {
-      start += step;
-      if (start >= to) {
-        setCount(to);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(start));
-      }
-    }, 1000 / 60);
-    return () => clearInterval(timer);
-  }, [inView, to, duration]);
-
-  return <span ref={ref}>{count}</span>;
-}
 
 export default function Hero() {
   const { lang } = useLanguage();
@@ -288,15 +263,15 @@ export default function Hero() {
             className="mt-10 flex items-center gap-8 border-t border-white/10 pt-6 w-full max-w-md"
           >
             <div>
-              <p className="font-display font-bold text-2xl sm:text-3xl text-mist-100"><CountUp to={5} /></p>
+              <p className="font-display font-bold text-2xl sm:text-3xl text-mist-100 tabular-nums">5</p>
               <p className="text-xs text-mist-400 mt-1">{tr.stats.projects}</p>
             </div>
             <div>
-              <p className="font-display font-bold text-2xl sm:text-3xl text-mist-100"><CountUp to={1} duration={0.8} /></p>
+              <p className="font-display font-bold text-2xl sm:text-3xl text-mist-100 tabular-nums">4</p>
               <p className="text-xs text-mist-400 mt-1">{tr.stats.freelance}</p>
             </div>
             <div>
-              <p className="font-display font-bold text-2xl sm:text-3xl text-mist-100"><CountUp to={5} /></p>
+              <p className="font-display font-bold text-2xl sm:text-3xl text-mist-100 tabular-nums">5</p>
               <p className="text-xs text-mist-400 mt-1">{tr.stats.semester}</p>
             </div>
           </motion.div>

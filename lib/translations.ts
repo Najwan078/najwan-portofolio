@@ -13,17 +13,17 @@ export const t = {
       contact: 'Kontak',
     },
     hero: {
-      roles: ['WEB DEVELOPER', 'MAHASISWA TEKNIK INFORMATIKA', 'FREELANCER'],
+      roles: ['WEB DEVELOPER', 'MAHASISWA TEKNIK INFORMATIKA', 'FRONTEND & FULLSTACK'],
       desc: 'Saya merancang dan membangun website dari landing page sederhana sampai sistem berbasis database dengan fondasi teknik yang rapi',
       cta: { contact: 'Hubungi Saya', projects: 'Lihat Projects', cv: 'Lihat CV' },
-      stats: { projects: 'Project Selesai', freelance: 'Tahun Freelance', semester: 'Semester Kuliah' },
+      stats: { projects: 'Project Selesai', freelance: 'Studi Kasus', semester: 'Semester Kuliah' },
     },
     introDoor: {
       clickToEnter: 'KLIK UNTUK MASUK',
       skip: 'lewati',
     },
     about: {
-      heading1: 'Mahasiswa Teknik Informatika & Freelance Web Developer',
+      heading1: 'Mahasiswa Teknik Informatika & Web Developer',
       bio: [
         [
           { text: 'Saya ', h: false },
@@ -38,15 +38,15 @@ export const t = {
           { text: ', pengalaman yang membentuk kebiasaan kerja teliti dan disiplin terhadap SOP, yang sekarang saya bawa ke pengembangan software.', h: false },
         ],
         [
-          { text: 'Saat ini saya aktif sebagai ', h: false },
-          { text: 'freelance web developer', h: true },
-          { text: ', mengerjakan proyek untuk klien UMKM dan organisasi mulai dari landing page sampai sistem berbasis database.', h: false },
+          { text: 'Saat ini saya aktif mengembangkan ', h: false },
+          { text: 'proyek mandiri, proyek kampus, dan simulasi kebutuhan nyata', h: true },
+          { text: ', mulai dari landing page interaktif sampai sistem berbasis database dan dashboard web.', h: false },
         ],
       ] as BioSegment[][],
       facts: [
         { label: 'semester 5', value: 'Universitas Pamulang' },
         { label: 'background', value: 'F&B ke Tech' },
-        { label: 'status', value: 'Freelance' },
+        { label: 'fokus', value: 'Proyek Mandiri & Kampus' },
       ],
       heading2: 'Cara Saya Kerja',
       sub2: 'Empat prinsip yang saya pegang di setiap project, dari yang kecil sampai yang paling kompleks.',
@@ -55,6 +55,16 @@ export const t = {
         { label: 'Detail-Oriented', detail: 'Kebiasaan dari kerja SOP ketat, teliti di setiap langkah pengerjaan.' },
         { label: 'Deadline', detail: 'Terbiasa kerja cepat dan tetap presisi di bawah tekanan waktu.' },
         { label: 'Terus Belajar', detail: 'Aktif eksplorasi tools dan teknik baru, termasuk AI & prompt engineering.' },
+      ],
+      educationTitle: 'Pendidikan',
+      education: [
+        { school: 'Universitas Pamulang', program: 'S1 Teknik Informatika', period: '2025 – sekarang' },
+        { school: 'SMAN 4 Kota Tangerang', program: 'SMA Jurusan IPS', period: '2018 – 2021' },
+      ],
+      certificatesTitle: 'Sertifikat & Workshop',
+      certificates: [
+        { title: 'Seminar & Workshop Teknik Informatika', issuer: 'Universitas Pamulang' },
+        { title: 'PKKMB Universitas Pamulang', issuer: 'Orientasi Mahasiswa Baru' },
       ],
     },
     caseStudies: {
@@ -143,17 +153,17 @@ export const t = {
       contact: 'Contact',
     },
     hero: {
-      roles: ['WEB DEVELOPER', 'INFORMATICS STUDENT', 'FREELANCER'],
+      roles: ['WEB DEVELOPER', 'INFORMATICS STUDENT', 'FRONTEND & FULLSTACK'],
       desc: 'I design and build websites from simple landing pages to database-powered systems with a solid technical foundation',
       cta: { contact: 'Contact Me', projects: 'View Projects', cv: 'View CV' },
-      stats: { projects: 'Projects Done', freelance: 'Year Freelancing', semester: 'Semester' },
+      stats: { projects: 'Projects Built', freelance: 'Case Studies', semester: 'Semester' },
     },
     introDoor: {
       clickToEnter: 'CLICK TO ENTER',
       skip: 'skip',
     },
     about: {
-      heading1: 'Informatics Student & Freelance Web Developer',
+      heading1: 'Informatics Student & Web Developer',
       bio: [
         [
           { text: 'I am ', h: false },
@@ -168,15 +178,15 @@ export const t = {
           { text: ' \u2014 an experience that shaped my meticulous work habits and strict adherence to SOPs, which I now bring to software development.', h: false },
         ],
         [
-          { text: 'I am currently active as a ', h: false },
-          { text: 'freelance web developer', h: true },
-          { text: ', working on projects for MSME clients and organizations ranging from landing pages to database-driven systems.', h: false },
+          { text: 'I am currently focused on building ', h: false },
+          { text: 'self-initiated projects, academic systems, and real-world simulations', h: true },
+          { text: ', ranging from interactive landing pages to database-driven web dashboards.', h: false },
         ],
       ] as BioSegment[][],
       facts: [
         { label: 'semester 5', value: 'Universitas Pamulang' },
         { label: 'background', value: 'F&B to Tech' },
-        { label: 'status', value: 'Freelance' },
+        { label: 'focus', value: 'Self-Initiated & Academic' },
       ],
       heading2: 'How I Work',
       sub2: 'Four principles I uphold in every project, from the smallest to the most complex.',
@@ -185,6 +195,16 @@ export const t = {
         { label: 'Detail-Oriented', detail: 'A habit built from strict SOP environments, careful at every step.' },
         { label: 'On-Time Delivery', detail: 'Used to working fast while staying precise under time pressure.' },
         { label: 'Always Learning', detail: 'Actively exploring new tools and techniques, including AI & prompt engineering.' },
+      ],
+      educationTitle: 'Education',
+      education: [
+        { school: 'Universitas Pamulang', program: 'B.Sc. in Informatics Engineering', period: '2025 – present' },
+        { school: 'SMAN 4 Kota Tangerang', program: 'High School (Social Sciences)', period: '2018 – 2021' },
+      ],
+      certificatesTitle: 'Certificates & Workshops',
+      certificates: [
+        { title: 'Informatics Engineering Seminar & Workshop', issuer: 'Universitas Pamulang' },
+        { title: 'PKKMB Universitas Pamulang', issuer: 'New Student Orientation' },
       ],
     },
     caseStudies: {
