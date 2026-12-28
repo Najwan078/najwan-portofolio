@@ -79,8 +79,8 @@ const socialLinks = [
 const cvOptions = [
   {
     label: "CV Design",
-    sublabel: "Full layout",
-    href: "/cv/CV_Muhammad_Najwan_Pratomo.pdf",
+    sublabel: "Versi terbaru 2027",
+    href: "/cv/CV_Muhammad_Najwan_Pratomo_2027.pdf",
     icon: FileText,
   },
   {

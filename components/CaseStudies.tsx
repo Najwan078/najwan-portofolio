@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, AlertCircle, Lightbulb, TrendingUp } from "lucide-react";
+import { AlertCircle, Lightbulb, TrendingUp } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { t } from "@/lib/translations";
 import ParticleBackground3D from "./ParticleBackground3D";
@@ -57,15 +57,6 @@ export default function CaseStudies() {
                   </div>
                 ))}
               </div>
-
-              <a
-                href={c.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-gold-400 hover:text-gold-300 transition-colors pt-5 border-t border-white/10 w-full"
-              >
-                {tr.cta} <ArrowUpRight size={15} />
-              </a>
             </motion.article>
           ))}
         </div>

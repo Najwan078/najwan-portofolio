@@ -65,7 +65,7 @@ export default function About() {
             </h2>
             <p className="text-mist-300 leading-relaxed mb-8 max-w-prose">{tr.sub2}</p>
 
-            <div className="grid sm:grid-cols-2 gap-x-8 gap-y-7">
+            <div className="grid sm:grid-cols-2 gap-4">
               {tr.principles.map((pr, i) => {
                 const Icon = icons[i];
                 return (
@@ -75,7 +75,7 @@ export default function About() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-60px" }}
                     transition={{ duration: 0.4, delay: 0.06 + i * 0.06 }}
-                    className="border-t border-white/10 pt-5"
+                    className="card-surface rounded-2xl p-5 transition-colors duration-200 hover:border-gold-400/35"
                   >
                     <Icon size={18} className="text-gold-400 mb-3" />
                     <p className="text-sm font-semibold text-mist-100 mb-1.5">{pr.label}</p>
