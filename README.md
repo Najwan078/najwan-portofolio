@@ -16,7 +16,7 @@ Personal web developer portfolio showcasing full-stack projects, case studies, a
 ## Local Development
 
 ```bash
-git clone [https://github.com/Najwan078/najwan-portofolio.git](https://github.com/Najwan078/najwan-portofolio.git)
+git clone https://github.com/Najwan078/najwan-portofolio.git
 cd najwan-portofolio
 npm install
 npm run dev
